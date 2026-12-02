@@ -262,6 +262,36 @@ table.est{margin:10px 0}table.est td{padding:5px 4px;font-size:13px}
 .confirm .cf{background:#f6f7f9;border:1px solid #e1e4e8;border-radius:4px;padding:10px;margin-top:10px;font-weight:600}
 .tag.flat{background:#eef0f3;color:#555}
 @media (max-width:980px){.tradegrid{grid-template-columns:1fr}}
+
+/* ---- clearer controls ---- */
+button{min-height:38px;padding:8px 16px;font-size:14px;font-weight:600;border:1px solid #1f6feb;background:#eef4ff;color:#0b4fc4;border-radius:6px;cursor:pointer;transition:background .12s}
+button:hover{background:#dbe8ff}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8bb8ff;outline-offset:1px}
+button.primary,.hero a.cta,a.launch{background:#1f6feb;border-color:#1f6feb;color:#fff;box-shadow:0 1px 2px rgba(31,111,235,.35)}
+button.primary:hover,.hero a.cta:hover,a.launch:hover{background:#1958c9}
+button.big{min-height:46px;font-size:15px;padding:10px 22px}
+button.primary.buy,.seg button.on.buy{background:#1a7f37;border-color:#1a7f37;color:#fff}
+button.primary.sell,.seg button.on.sell{background:#c4302b;border-color:#c4302b;color:#fff}
+button.mini{min-height:30px;padding:4px 10px;font-size:12.5px}
+.hero a.cta,.hero a.ghost{padding:11px 20px;font-weight:600;font-size:15px;border-radius:6px}
+.hero a.ghost{border:1px solid #1f6feb;color:#0b4fc4;background:#eef4ff}
+.seg{border-color:#1f6feb}
+.seg button{min-height:36px;border:none;border-right:1px solid #c9dafc;background:#fff;color:#0b4fc4;font-weight:600}
+.seg button.on{background:#1f6feb;color:#fff}
+.field select,.field input[type=number]{min-height:40px;border:1px solid #9aa5b5;border-radius:6px;font-size:15px}
+.field select:focus,.field input:focus{border-color:#1f6feb}
+input[type=range]{height:28px;accent-color:#1f6feb}
+input[type=checkbox]{width:18px;height:18px;accent-color:#1f6feb}
+th.sortable{text-decoration:underline dotted #9aa5b5;text-underline-offset:3px}
+aside.side a.on{background:#1f6feb;color:#fff;border-left-color:#0b1f3a}
+table.mod a,.foot a{font-weight:600}
+@media (max-width:980px){button{min-height:44px}button.mini{min-height:36px;padding:6px 12px}.field select,.field input[type=number]{min-height:44px;font-size:16px}aside.side a.on{background:none;color:#0b4fc4;border-bottom:3px solid #1f6feb}}
+.tradegrid>*{min-width:0}
+.ticket{overflow:hidden}
+#pt-side button.buy{color:#1a7f37}#pt-side button.sell{color:#c4302b}
+#pt-side button.on.buy,#pt-side button.on.sell{color:#fff}
+#pt-side{border-color:#9aa5b5}
 </style>
 </head>
 <body>
@@ -2025,6 +2055,7 @@ function blockReturns(rets, size) {
     $('r-status').textContent = t('Done: {n} seeds, {ms} ms. Symbol: SIM-01 on every seed.', { n: n, ms: new Date() - stAt });
   }
 
+  var lastHash = null;
   function route() {
     var h = (location.hash || '#/home').replace(/^#\/?/, '') || 'home';
     var pages = ['home', 'markets', 'paper', 'signals', 'sizer', 'check', 'strategy', 'portfolio', 'optimize', 'compare', 'robust', 'methods'];
@@ -2057,7 +2088,7 @@ function blockReturns(rets, size) {
     if (h === 'signals') renderSignals();
     if (h === 'sizer') renderSizer();
     if (h === 'check' && !$('k-a').value) checkMode(true);
-    window.scrollTo(0, 0);
+    if (location.hash !== lastHash) { lastHash = location.hash; window.scrollTo(0, 0); }
   }
 
   function tickClock() {
@@ -2111,7 +2142,13 @@ function blockReturns(rets, size) {
   applyMode('p-', true);
   wireAll();
   window.addEventListener('hashchange', route);
-  window.addEventListener('resize', route);
+  // Mobile browsers fire resize when the address bar shows or hides during scrolling;
+  // redraw only when the width really changes, and never reset the scroll position.
+  var lastW = window.innerWidth, rzT = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth; clearTimeout(rzT); rzT = setTimeout(route, 200);
+  });
   // Load the real-data manifest and every series; fall back to simulated-only if any fails.
   function loadReal() {
     if (!window.fetch) return;
