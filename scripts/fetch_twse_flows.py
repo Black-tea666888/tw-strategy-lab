@@ -55,7 +55,9 @@ def main():
     today = date.today()
     start = today - timedelta(days=BACKFILL_DAYS)
     if data["dates"]:
-        start = max(start, date.fromisoformat(data["dates"][-1]) + timedelta(days=1))
+        first = date.fromisoformat(data["dates"][0])
+        # extend the history backwards a little on every run, up to KEEP_DAYS
+        start = max(first - timedelta(days=BACKFILL_DAYS), today - timedelta(days=KEEP_DAYS * 7 // 5))
     added, errors, day = 0, 0, start
     while day <= today:
         if day.weekday() < 5 and day.isoformat() not in have:
@@ -81,7 +83,46 @@ def main():
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"added {added} days, {len(data['dates'])} total, {errors} errors")
+    turnover()
     return 0
+
+
+TURN_URL = "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={d}&response=json"
+TURN_OUT = ROOT / "data" / "flows" / "twse_turnover.json"
+
+
+def turnover(months=38):
+    """Daily market turnover (成交金額) from TWSE FMTQIK, one request per month."""
+    out = {"source": "Taiwan Stock Exchange open data (FMTQIK), Open Government Data License", "unit": "100 million TWD", "dates": [], "value": []}
+    if TURN_OUT.exists():
+        out = json.loads(TURN_OUT.read_text(encoding="utf-8"))
+    have = dict(zip(out["dates"], out["value"]))
+    today = date.today()
+    y, m = today.year, today.month
+    for k in range(months):
+        ym = f"{y}{m:02d}"
+        recent = k < 2
+        if recent or not any(d.startswith(f"{y}-{m:02d}") for d in have):
+            try:
+                req = Request(TURN_URL.format(d=ym + "01"), headers={"User-Agent": "Mozilla/5.0 tw-strategy-lab"})
+                with urlopen(req, timeout=20) as r:
+                    js = json.loads(r.read().decode("utf-8"))
+                for row in js.get("data") or []:
+                    roc = row[0].split("/")
+                    iso = f"{int(roc[0]) + 1911}-{int(roc[1]):02d}-{int(roc[2]):02d}"
+                    have[iso] = round(num(row[2]) / YI, 1)
+            except Exception as exc:
+                print(f"turnover {ym} failed: {exc}", file=sys.stderr)
+            time.sleep(1.2)
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    ds = sorted(have)
+    out["dates"], out["value"] = ds, [have[d] for d in ds]
+    if ds:
+        TURN_OUT.parent.mkdir(parents=True, exist_ok=True)
+        TURN_OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"turnover: {len(ds)} days")
 
 
 if __name__ == "__main__":
