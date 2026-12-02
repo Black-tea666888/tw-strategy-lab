@@ -26,6 +26,15 @@ def get(path):
         return json.loads(r.read().decode("utf-8"))
 
 
+def data_date(data):
+    """Trading date of the snapshot, from its ROC-calendar Date field (e.g. 1151201)."""
+    try:
+        roc = str(data[0]["Date"])
+        return f"{int(roc[:-4]) + 1911}-{roc[-4:-2]}-{roc[-2:]}"
+    except Exception:
+        return None
+
+
 def main():
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date().isoformat()  # Taipei date
     ok = 0
@@ -37,7 +46,8 @@ def main():
             continue
         folder = OUT / name
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / f"{today}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        stamp = data_date(data) or today
+        (folder / f"{stamp}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"ok {name}: {len(data) if isinstance(data, list) else 1} records")
         ok += 1
     return 0 if ok else 1
