@@ -97,6 +97,13 @@ UNIVERSE = [
     ("SHOP.TO", "Shopify", "CA", "CAD"),
     # Singapore
     ("D05.SI", "DBS Group", "SG", "SGD"),
+    # Indices
+    ("^TWII", "台灣加權指數 TAIEX", "IDX", "TWD"),
+    ("^GSPC", "S&P 500 Index", "IDX", "USD"),
+    ("^IXIC", "Nasdaq Composite", "IDX", "USD"),
+    ("^N225", "Nikkei 225", "IDX", "JPY"),
+    ("^HSI", "恒生指數 Hang Seng Index", "IDX", "HKD"),
+    ("^KS11", "KOSPI", "IDX", "KRW"),
     # Futures (continuous front month)
     ("ES=F", "E-mini S&P 500", "FUT", "USD"),
     ("NQ=F", "E-mini Nasdaq-100", "FUT", "USD"),
@@ -108,7 +115,7 @@ UNIVERSE = [
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "prices"
-SOURCE = "Yahoo Finance via yfinance (daily close, dividend- and split-adjusted)"
+SOURCE = "Yahoo Finance via yfinance (daily OHLCV, dividend- and split-adjusted)"
 
 
 def fetch(symbol):
@@ -116,16 +123,28 @@ def fetch(symbol):
                      progress=False, threads=False)
     if df is None or df.empty:
         raise RuntimeError("no data returned")
-    close = df["Close"]
-    if hasattr(close, "columns"):  # yfinance may return a one-column frame
-        close = close.iloc[:, 0]
-    close = close.dropna()
-    close = close.tail(WINDOW)
+
+    def col(name):
+        c = df[name]
+        if hasattr(c, "columns"):  # yfinance may return a one-column frame
+            c = c.iloc[:, 0]
+        return c
+
+    frame = {k: col(k) for k in ("Open", "High", "Low", "Close", "Volume")}
+    close = frame["Close"].dropna().tail(WINDOW)
     if len(close) < WINDOW:
         raise RuntimeError(f"only {len(close)} trading days, need {WINDOW}")
-    dates = [d.strftime("%Y-%m-%d") for d in close.index]
-    values = [round(float(v), 4) for v in close.values]
-    return dates, values
+    idx = close.index
+    dates = [d.strftime("%Y-%m-%d") for d in idx]
+
+    def series(name, digits=4):
+        v = frame[name].reindex(idx).ffill().fillna(0)
+        return [round(float(x), digits) for x in v.values]
+
+    return dates, series("Close"), {
+        "open": series("Open"), "high": series("High"), "low": series("Low"),
+        "volume": [int(x) for x in frame["Volume"].reindex(idx).fillna(0).values],
+    }
 
 
 def main():
@@ -134,7 +153,7 @@ def main():
     failures = []
     for symbol, name, market, currency in UNIVERSE:
         try:
-            dates, values = fetch(symbol)
+            dates, values, ohlv = fetch(symbol)
         except Exception as exc:  # keep going; report at the end
             failures.append({"symbol": symbol, "error": str(exc)})
             print(f"FAILED {symbol}: {exc}", file=sys.stderr)
@@ -143,6 +162,7 @@ def main():
         payload = {
             "symbol": symbol, "name": name, "market": market, "currency": currency,
             "source": SOURCE, "dates": dates, "close": values,
+            "open": ohlv["open"], "high": ohlv["high"], "low": ohlv["low"], "volume": ohlv["volume"],
         }
         (OUT / file_name).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         manifest.append({"symbol": symbol, "name": name, "market": market, "currency": currency,

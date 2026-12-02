@@ -31,6 +31,11 @@ jobs:
       - name: Fetch prices
         run: python scripts/fetch_prices.py
 
+      - name: Fetch Taiwan institutional investor flows
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/fetch_twse_flows.py
+
       - name: Commit changes
         run: |
           git config user.name "TW Strategy Lab"
