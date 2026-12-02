@@ -31,10 +31,8 @@ jobs:
       - name: Fetch prices
         run: python scripts/fetch_prices.py
 
-      - name: Fetch Taiwan institutional investor flows
-        continue-on-error: true
-        timeout-minutes: 15
-        run: python scripts/fetch_twse_flows.py
+      # Disabled: the TWSE website terms prohibit automated downloads without consent.
+      # Re-enable only with an authorised source (TWSE OpenAPI or a licence).
 
       - name: Commit changes
         run: |
