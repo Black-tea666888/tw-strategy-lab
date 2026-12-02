@@ -97,6 +97,13 @@ UNIVERSE = [
     ("SHOP.TO", "Shopify", "CA", "CAD"),
     # Singapore
     ("D05.SI", "DBS Group", "SG", "SGD"),
+    # Futures (continuous front month)
+    ("ES=F", "E-mini S&P 500", "FUT", "USD"),
+    ("NQ=F", "E-mini Nasdaq-100", "FUT", "USD"),
+    ("YM=F", "E-mini Dow", "FUT", "USD"),
+    ("RTY=F", "E-mini Russell 2000", "FUT", "USD"),
+    ("CL=F", "Crude Oil (WTI)", "FUT", "USD"),
+    ("GC=F", "Gold", "FUT", "USD"),
 ]
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -132,7 +139,7 @@ def main():
             failures.append({"symbol": symbol, "error": str(exc)})
             print(f"FAILED {symbol}: {exc}", file=sys.stderr)
             continue
-        file_name = symbol.replace(".", "_").replace("-", "_") + ".json"
+        file_name = symbol.replace(".", "_").replace("-", "_").replace("=", "_").replace("^", "_") + ".json"
         payload = {
             "symbol": symbol, "name": name, "market": market, "currency": currency,
             "source": SOURCE, "dates": dates, "close": values,
