@@ -123,6 +123,66 @@ button.big{padding:10px 18px;font-size:15px;font-weight:600}
 header.top .wrap{max-width:1280px}
 nav.main a{padding:6px 8px;font-size:13.5px}
 .clock .tz{display:none}
+
+/* ---- sober finance style (overrides) ---- */
+body{background:#fff;font-size:14px;color:#111}
+header.top{background:#fff;border-bottom:1px solid #e1e4e8;position:static}
+header.top .brand{color:#111}
+nav.main a{color:#444;border-radius:0;padding:14px 8px;border-bottom:2px solid transparent}
+nav.main a:hover{color:#111}
+nav.main a.on{background:none;color:#111;border-bottom-color:#111;font-weight:600}
+header.top .wrap{padding-top:0;padding-bottom:0}
+.clock{background:none;color:#555;padding:0;font-size:12px}
+#lang-select{background:#fff;color:#111;border-color:#d0d4da}
+h1{font-size:22px;font-weight:600;margin:22px 0 4px}
+h2{font-size:15px;font-weight:600;margin:24px 0 8px;text-transform:none}
+.lead{font-size:14px;color:#555}
+.panel,.chartbox,.tablewrap,.card,.test,.score,canvas.small,.who div,.feat a{box-shadow:none;border:1px solid #e1e4e8;border-radius:4px}
+.chartbox{padding:6px}
+.card{border-left:1px solid #e1e4e8;padding:10px 12px}
+.card.pos,.card.neg{border-left-color:#e1e4e8}
+.card .k{text-transform:none;letter-spacing:0;font-size:12px;color:#666}
+.card .v{font-size:19px;font-weight:600}
+.cards{gap:0;margin-top:14px;border:1px solid #e1e4e8;border-radius:4px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.cards .card{border:none;border-right:1px solid #e1e4e8;border-radius:0}
+.hero{background:none;color:#111;border-radius:0;padding:0;margin-top:20px;border-bottom:1px solid #e1e4e8;padding-bottom:18px}
+.hero h1{color:#111;font-size:26px}
+.hero .lead{color:#444}
+.hero .note,.hero .cap{color:#666}
+.hero canvas{background:#fff;border:1px solid #e1e4e8;border-radius:4px}
+.hero a.cta{border-radius:4px;background:#111;font-weight:500}
+.hero a.ghost{color:#111;border-color:#c9ced6;border-radius:4px}
+.feat{gap:0;border:1px solid #e1e4e8;border-radius:4px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feat a,.feat a:nth-child(n){border:none;border-bottom:1px solid #e1e4e8;border-radius:0;transition:none;padding:12px 14px}
+.feat a:hover{transform:none;box-shadow:none;background:#f6f7f9}
+button,button.primary{border-radius:4px}
+button.primary{background:#111;border-color:#111}
+.score .grade{font-size:24px;font-weight:700}
+.tag{border-radius:3px}
+footer{background:#fff;color:#666;border-top:1px solid #e1e4e8}
+small.sub{display:block;margin:2px 0 0;font-size:12px}
+td.heat{font-weight:500}
+@media (max-width:820px){
+  header.top .wrap{flex-wrap:nowrap;gap:8px;padding-left:12px;padding-right:12px}
+  header.top .brand{white-space:nowrap;font-size:15px}
+  nav.main{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1;scrollbar-width:none}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{white-space:nowrap}
+  .clock{display:none}
+  #lang-select{max-width:96px}
+  .wrap{padding-left:12px;padding-right:12px}
+  .hero{grid-template-columns:1fr}
+  .hero h1{font-size:22px}
+  .cards .card{border-bottom:1px solid #e1e4e8}
+}
+input[type=range],input[type=checkbox]{accent-color:#111}
+@media (max-width:820px){
+  header.top .wrap{flex-wrap:wrap;row-gap:0}
+  header.top .brand{padding:10px 0}
+  nav.main{order:3;flex:0 0 100%;border-top:1px solid #eef0f3}
+  nav.main a{padding:10px 10px}
+}
+.cards .card:last-child{border-right:none}
 </style>
 </head>
 <body>
@@ -997,7 +1057,7 @@ function blockReturns(rets, size) {
   function tone(x) { return x > 0 ? 'pos' : x < 0 ? 'neg' : ''; }
   function renderHome() {
     var p = uni[0].prices, r = runSingle(p, signals('sma', p, 20, 60), { stop: 0, tp: 0, trail: 0, cost: DEFAULT_COST }), m = metricsOf(p, r);
-    drawChart($('h-chart'), [{ data: rebase(p, 0), color: '#7f93ad', width: 1.5 }, { data: r.eq, color: '#4aa3ff', width: 2.5 }], { a: 0, b: N - 1, log: false, shade: null, divider: null, fmtY: function (v) { return ((v - 1) * 100).toFixed(0) + '%'; } });
+    drawChart($('h-chart'), [{ data: rebase(p, 0), color: '#7f93ad', width: 1.5 }, { data: r.eq, color: '#1f6feb', width: 2 }], { a: 0, b: N - 1, log: false, shade: null, divider: null, fmtY: function (v) { return ((v - 1) * 100).toFixed(0) + '%'; } });
     $('h-cap').textContent = t('Example: SMA 20/60 on {sym} with costs, seed {seed}. Blue: strategy. Grey: buy and hold.', { sym: uni[0].id, seed: seed });
     cards($('h-cards'), [
       { k: 'Total return', v: pct(m.total), tone: tone(m.total), s: t('Buy & hold {v}', { v: pct(m.buyHold) }) },
@@ -1300,10 +1360,9 @@ function blockReturns(rets, size) {
     var flat = []; grid.forEach(function (r) { r.forEach(function (v) { if (v !== null) flat.push(v); }); });
     var mn = Math.min.apply(null, flat), mx = Math.max.apply(null, flat);
     function color(v) {
-      if (v === null) return '#f7f9fc';
-      var t = mx > mn ? (v - mn) / (mx - mn) : 0.5;
-      var r = Math.round(255 - t * 200), g = Math.round(90 + t * 130), bl = Math.round(120 + (1 - t) * 60);
-      return 'rgb(' + r + ',' + g + ',' + bl + ')';
+      if (v === null) return '#f6f7f9';
+      var m = Math.max(Math.abs(mn), Math.abs(mx)) || 1, k = Math.min(1, Math.abs(v) / m);
+      return v >= 0 ? 'rgba(26,127,55,' + (0.12 + 0.6 * k).toFixed(2) + ')' : 'rgba(196,48,43,' + (0.12 + 0.6 * k).toFixed(2) + ')';
     }
     var html = '<thead><tr><th>Fast \\ Slow</th>' + SLOWS.map(function (b) { return '<th class="num">' + b + '</th>'; }).join('') + '</tr></thead><tbody>';
     FASTS.forEach(function (a, i) {
@@ -1311,7 +1370,7 @@ function blockReturns(rets, size) {
       SLOWS.forEach(function (b, j) {
         var v = grid[i][j];
         if (v === null) { html += '<td class="num" style="background:#f7f9fc;color:#9aa3b5">—</td>'; return; }
-        html += '<td class="num heat" data-a="' + a + '" data-b="' + b + '" style="background:' + color(v) + ';color:#fff;cursor:pointer">' + (metric === 'sharpe' ? v.toFixed(2) : (v * 100).toFixed(0) + '%') + '</td>';
+        html += '<td class="num heat" data-a="' + a + '" data-b="' + b + '" style="background:' + color(v) + ';color:#111;cursor:pointer">' + (metric === 'sharpe' ? v.toFixed(2) : (v * 100).toFixed(0) + '%') + '</td>';
       });
       html += '</tr>';
     });
@@ -1510,6 +1569,8 @@ function blockReturns(rets, size) {
     if (pages.indexOf(h) < 0) h = 'home';
     document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-page') === h); });
     document.querySelectorAll('nav.main a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === h); });
+    var onA = document.querySelector('nav.main a.on'), nv = document.querySelector('nav.main');
+    if (onA && nv && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = onA.offsetLeft - nv.offsetLeft - 40;
     if (h === 'strategy') {
       if (pending) {
         $('s-symbol').value = pending.sym; $('s-strategy').value = pending.st;
