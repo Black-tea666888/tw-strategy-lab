@@ -1925,7 +1925,7 @@ function blockReturns(rets, size) {
   // ---------- ACCOUNT SYNC (Firebase, optional) ----------
   // Paste the Firebase web app config here to turn on sign-in and cross-device sync.
   // The web config is not a secret; access is enforced by firestore.rules in the repository.
-  var FIREBASE_CONFIG = null;
+  var FIREBASE_CONFIG = { apiKey: "AIzaSyD6LnC0V1wsL2EAvePor88gkPGi_urkZos", authDomain: "tw-strategy-la.firebaseapp.com", projectId: "tw-strategy-la", storageBucket: "tw-strategy-la.firebasestorage.app", messagingSenderId: "713858818652", appId: "1:713858818652:web:47e10692e3de41313ffc99" };
   var SYNC_KEYS = ['twlab-challenge', 'twlab-watch', 'twlab-paper-v2', 'twlab-builder', 'twlab-learn', 'twlab-alerts'];
   var SYNC = { user: null, db: null, last: '' };
   function syncSnapshot() { var o = {}; SYNC_KEYS.forEach(function (k) { try { o[k] = localStorage.getItem(k); } catch (e) { o[k] = null; } }); return o; }
