@@ -2190,8 +2190,7 @@ function blockReturns(rets, size) {
     function poly(s) { return s.map(function (v, i) { return (i * W / (N - 1)).toFixed(1) + ',' + (H - (v - mn) / (mxv - mn) * H).toFixed(1); }).join(' '); }
     var trs = S.res.list.map(function (t, i) { return '<tr><td>' + (i + 1) + '</td><td>' + t.entryDay + '</td><td>' + t.exitDay + '</td><td>' + t.entryPrice.toFixed(2) + '</td><td>' + t.exitPrice.toFixed(2) + '</td><td>' + pct(t.ret) + '</td><td>' + t.reason + '</td></tr>'; }).join('');
     var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Backtest report (simulated data)</title>' +
-      '<style>body{font-family:-apple-system,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d2433}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e3e7ee;padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}.chartbox canvas.small{border:none}
-</style></head><body>' +
+      '<style>body{font-family:-apple-system,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d2433}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e3e7ee;padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}</style></head><body>' +
       '<h1>Backtest report (simulated data)</h1>' +
       '<p>Data seed: ' + seed + ' · Costs: ' + (S.cost ? 'commission ' + (S.cost.comm*100).toFixed(4) + '%, sell tax ' + (S.cost.tax*100).toFixed(2) + '%, slippage ' + (S.cost.slip*100).toFixed(2) + '% per side' : 'off') + ' · Out-of-sample split: ' + (S.cut !== null ? 'from day ' + S.cut : 'off') + '</p>' +
       '<p>Symbol: ' + S.sym + ' · Strategy: ' + STRAT_NAMES[S.P.st] + ' · Parameters: ' + (S.P.st === 'momentum' ? 'lookback ' + S.P.a : 'A ' + S.P.a + ', B ' + S.P.b) + ' · Stop ' + (S.stop * 100) + '% · Take profit ' + (S.tp * 100) + '% · Trailing stop ' + (S.trail * 100) + '%</p>' +
