@@ -18,21 +18,85 @@ UNIVERSE = [
     # Taiwan
     ("2330.TW", "台積電 TSMC", "TW", "TWD"),
     ("0050.TW", "元大台灣50 Yuanta Taiwan 50 ETF", "TW", "TWD"),
+    ("0056.TW", "元大高股息 Yuanta High Dividend ETF", "TW", "TWD"),
     ("2317.TW", "鴻海 Hon Hai", "TW", "TWD"),
     ("2454.TW", "聯發科 MediaTek", "TW", "TWD"),
+    ("2308.TW", "台達電 Delta Electronics", "TW", "TWD"),
+    ("2881.TW", "富邦金 Fubon Financial", "TW", "TWD"),
+    ("2882.TW", "國泰金 Cathay Financial", "TW", "TWD"),
+    ("2412.TW", "中華電 Chunghwa Telecom", "TW", "TWD"),
     # Hong Kong
     ("0700.HK", "騰訊控股 Tencent", "HK", "HKD"),
     ("0005.HK", "匯豐控股 HSBC Holdings", "HK", "HKD"),
     ("9988.HK", "阿里巴巴-SW Alibaba", "HK", "HKD"),
-    # United States
-    ("AAPL", "Apple", "US", "USD"),
-    ("MSFT", "Microsoft", "US", "USD"),
-    ("NVDA", "NVIDIA", "US", "USD"),
-    ("SPY", "SPDR S&P 500 ETF", "US", "USD"),
+    ("1299.HK", "友邦保險 AIA Group", "HK", "HKD"),
+    ("0939.HK", "建設銀行 China Construction Bank", "HK", "HKD"),
+    ("2800.HK", "盈富基金 Tracker Fund of Hong Kong", "HK", "HKD"),
     # Mainland China (A-shares)
     ("600519.SS", "貴州茅台 Kweichow Moutai", "CN", "CNY"),
     ("000858.SZ", "五糧液 Wuliangye", "CN", "CNY"),
     ("601318.SS", "中國平安 Ping An", "CN", "CNY"),
+    ("600036.SS", "招商銀行 China Merchants Bank", "CN", "CNY"),
+    ("000333.SZ", "美的集團 Midea Group", "CN", "CNY"),
+    # United States
+    ("AAPL", "Apple", "US", "USD"),
+    ("MSFT", "Microsoft", "US", "USD"),
+    ("NVDA", "NVIDIA", "US", "USD"),
+    ("GOOGL", "Alphabet", "US", "USD"),
+    ("AMZN", "Amazon", "US", "USD"),
+    ("META", "Meta Platforms", "US", "USD"),
+    ("TSLA", "Tesla", "US", "USD"),
+    ("BRK-B", "Berkshire Hathaway", "US", "USD"),
+    ("JPM", "JPMorgan Chase", "US", "USD"),
+    ("V", "Visa", "US", "USD"),
+    ("UNH", "UnitedHealth", "US", "USD"),
+    ("XOM", "Exxon Mobil", "US", "USD"),
+    ("SPY", "SPDR S&P 500 ETF", "US", "USD"),
+    ("QQQ", "Invesco QQQ (Nasdaq-100) ETF", "US", "USD"),
+    ("DIA", "SPDR Dow Jones Industrial Average ETF", "US", "USD"),
+    ("IWM", "iShares Russell 2000 ETF", "US", "USD"),
+    ("EFA", "iShares MSCI EAFE ETF", "US", "USD"),
+    ("EEM", "iShares MSCI Emerging Markets ETF", "US", "USD"),
+    ("VT", "Vanguard Total World Stock ETF", "US", "USD"),
+    ("GLD", "SPDR Gold Shares", "US", "USD"),
+    ("TLT", "iShares 20+ Year Treasury Bond ETF", "US", "USD"),
+    # Japan
+    ("7203.T", "Toyota Motor", "JP", "JPY"),
+    ("6758.T", "Sony Group", "JP", "JPY"),
+    ("9984.T", "SoftBank Group", "JP", "JPY"),
+    ("8306.T", "Mitsubishi UFJ Financial", "JP", "JPY"),
+    ("6861.T", "Keyence", "JP", "JPY"),
+    ("1321.T", "Nomura Nikkei 225 ETF", "JP", "JPY"),
+    # Korea
+    ("005930.KS", "Samsung Electronics", "KR", "KRW"),
+    ("000660.KS", "SK hynix", "KR", "KRW"),
+    ("005380.KS", "Hyundai Motor", "KR", "KRW"),
+    # Europe
+    ("ASML.AS", "ASML Holding", "EU", "EUR"),
+    ("SAP.DE", "SAP", "EU", "EUR"),
+    ("SIE.DE", "Siemens", "EU", "EUR"),
+    ("MC.PA", "LVMH", "EU", "EUR"),
+    ("TTE.PA", "TotalEnergies", "EU", "EUR"),
+    ("NESN.SW", "Nestle", "EU", "CHF"),
+    ("NOVN.SW", "Novartis", "EU", "CHF"),
+    # United Kingdom (prices in pence)
+    ("SHEL.L", "Shell", "UK", "GBX"),
+    ("AZN.L", "AstraZeneca", "UK", "GBX"),
+    ("HSBA.L", "HSBC Holdings (London)", "UK", "GBX"),
+    ("ULVR.L", "Unilever", "UK", "GBX"),
+    # India
+    ("RELIANCE.NS", "Reliance Industries", "IN", "INR"),
+    ("TCS.NS", "Tata Consultancy Services", "IN", "INR"),
+    ("HDFCBANK.NS", "HDFC Bank", "IN", "INR"),
+    ("INFY.NS", "Infosys", "IN", "INR"),
+    # Australia
+    ("BHP.AX", "BHP Group", "AU", "AUD"),
+    ("CBA.AX", "Commonwealth Bank of Australia", "AU", "AUD"),
+    # Canada
+    ("RY.TO", "Royal Bank of Canada", "CA", "CAD"),
+    ("SHOP.TO", "Shopify", "CA", "CAD"),
+    # Singapore
+    ("D05.SI", "DBS Group", "SG", "SGD"),
 ]
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -68,7 +132,7 @@ def main():
             failures.append({"symbol": symbol, "error": str(exc)})
             print(f"FAILED {symbol}: {exc}", file=sys.stderr)
             continue
-        file_name = symbol.replace(".", "_") + ".json"
+        file_name = symbol.replace(".", "_").replace("-", "_") + ".json"
         payload = {
             "symbol": symbol, "name": name, "market": market, "currency": currency,
             "source": SOURCE, "dates": dates, "close": values,
