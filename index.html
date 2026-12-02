@@ -1935,14 +1935,21 @@ function blockReturns(rets, size) {
     var snap = syncSnapshot(), js = JSON.stringify(snap); if (js === SYNC.last) return;
     SYNC.last = js; SYNC.db.collection('users').doc(SYNC.user.uid).set({ data: snap, updated: Date.now() }).catch(function () { SYNC.last = ''; });
   }
+  // Apply the cloud copy once per browser session. Empty cloud values never overwrite local data,
+  // and the page reloads at most once, so startup writes cannot cause a reload loop.
   function syncPull() {
     return SYNC.db.collection('users').doc(SYNC.user.uid).get().then(function (doc) {
-      var mine = JSON.stringify(syncSnapshot());
-      if (doc.exists && doc.data().data) {
-        var remote = doc.data().data, rjs = JSON.stringify(remote);
-        if (rjs !== mine) { SYNC_KEYS.forEach(function (k) { try { if (remote[k] === null || remote[k] === undefined) localStorage.removeItem(k); else localStorage.setItem(k, remote[k]); } catch (e) {} }); location.reload(); return; }
-        SYNC.last = rjs;
-      } else { syncPush(); }
+      var flag = 'twlab-synced-' + SYNC.user.uid, done = false;
+      try { done = sessionStorage.getItem(flag) === '1'; sessionStorage.setItem(flag, '1'); } catch (e) { done = true; }
+      if (doc.exists && doc.data().data && !done) {
+        var remote = doc.data().data, changed = false;
+        SYNC_KEYS.forEach(function (k) {
+          var rv = remote[k]; if (rv === null || rv === undefined) return;
+          try { if (localStorage.getItem(k) !== rv) { localStorage.setItem(k, rv); changed = true; } } catch (e) {}
+        });
+        if (changed) { location.reload(); return; }
+      }
+      SYNC.last = ''; syncPush();
     });
   }
   function initAccount() {
