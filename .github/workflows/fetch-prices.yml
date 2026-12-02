@@ -1,22 +1,20 @@
-name: Fetch daily prices
+name: Collect TWSE open data
 
 on:
   schedule:
-    # 08:30 UTC daily: after Taiwan (06:00 UTC close), Hong Kong and China (08:00 UTC) closes
-    - cron: "30 8 * * *"
-    # 22:30 UTC daily: after Europe and United States closes
-    - cron: "30 22 * * 1-5"
+    # 08:30 UTC on weekdays, after the Taiwan close
+    - cron: "30 8 * * 1-5"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: fetch-prices
+  group: collect-data
   cancel-in-progress: false
 
 jobs:
-  fetch:
+  collect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,23 +23,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install yfinance pandas
-
-      - name: Fetch prices
-        run: python scripts/fetch_prices.py
-
-      # Disabled: the TWSE website terms prohibit automated downloads without consent.
-      # Re-enable only with an authorised source (TWSE OpenAPI or a licence).
+      - name: Collect TWSE OpenAPI snapshots
+        run: python scripts/collect_twse_openapi.py
 
       - name: Commit changes
         run: |
           git config user.name "TW Strategy Lab"
           git config user.email "tw-strategy-lab@users.noreply.github.com"
-          git add data
+          git add data/twse-open
           if git diff --cached --quiet; then
             echo "No data changes"
           else
-            git commit -m "Update daily prices"
+            git commit -m "Collect TWSE open data"
             git push
           fi
