@@ -2909,7 +2909,7 @@ function blockReturns(rets, size) {
 
   // ---------- AI ANALYST ----------
   // Set to the deployed Cloudflare Worker URL (worker/ai.js) to turn the assistant on.
-  var AI_ENDPOINT = null;
+  var AI_ENDPOINT = 'https://tsl-ai.nick-lixiang.workers.dev/';
   var AI_HIST = [], AI_BUSY = false;
   var AI_CHIPS = ['Explain these results', 'What are the risks?', 'How could this strategy be improved?', 'What do these indicators mean?'];
   function aiContext() {
