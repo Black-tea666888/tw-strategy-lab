@@ -749,6 +749,22 @@ html[data-theme=dark] .field output{color:#eef4ff}
   .mrow{padding:11px 10px}
   .tip{max-width:calc(100% - 8px);white-space:normal}
 }
+
+/* ---- phones and touch screens: calm, smooth, no overlap ---- */
+@media (max-width:820px),(pointer:coarse){
+  .tape{height:36px;z-index:auto}
+  .tape-track{animation:none!important;transform:none!important}
+  .tape-win{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .tape-win::-webkit-scrollbar{display:none}
+  .tape-set[aria-hidden=true]{display:none}
+  .tape a{padding:0 14px}
+  header.top,html[data-theme=dark] header.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-theme=dark] header.top{background:#070d18}
+  a.bell .badge,.clock.mkt.open .mdot{animation:none!important}
+  .cards>.card.card:hover,.scard:hover,.sig:hover,ul.finds li.act:hover,.test:hover,.tape a:hover{background-image:none}
+}
+.tape-track{will-change:transform;backface-visibility:hidden}
+#clock-time{display:inline-block;min-width:5.2em;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
