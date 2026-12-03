@@ -443,17 +443,17 @@ tr.act{cursor:pointer}
 tr.act:hover td{background:#f4f6f9}
 tr.act.on td{background:#fff8e6}
 tr.act.on td:first-child{box-shadow:inset 3px 0 0 #e3a008}
-.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
-.heat a{display:flex;flex-direction:column;min-height:98px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#0b1f3a;border:1px solid rgba(11,31,58,.08)}
-.heat a b{font-size:14px}
-.heat a span{font-size:12px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.heat a em{font-style:normal;font-weight:700;font-size:20px;margin-top:auto;font-variant-numeric:tabular-nums}
-.heat a.lt{color:#fff}
-.heat a:hover,.heat a:focus-visible{outline:2px solid #0b1f3a;outline-offset:1px}
+.mheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.mheat a{display:flex;flex-direction:column;min-height:98px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#0b1f3a;border:1px solid rgba(11,31,58,.08)}
+.mheat a b{font-size:14px}
+.mheat a span{font-size:12px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mheat a em{font-style:normal;font-weight:700;font-size:20px;margin-top:auto;font-variant-numeric:tabular-nums}
+.mheat a.lt{color:#fff}
+.mheat a:hover,.mheat a:focus-visible{outline:2px solid #0b1f3a;outline-offset:1px}
 
 /* ---- tech look, signal & strategy cards, dark mode ---- */
 :root{--num:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
-.cards>.card .v,td.num,.heat a em,.clock,.stprice .px{font-family:var(--num);letter-spacing:-.5px}
+.cards>.card .v,td.num,.mheat a em,.clock,.stprice .px{font-family:var(--num);letter-spacing:-.5px}
 header.top{box-shadow:0 1px 0 rgba(61,220,255,.22)}
 header.top .right button.theme{min-height:32px;width:34px;padding:0;font-size:15px;line-height:1;background:#132c4f;border:1px solid #24426b;color:#e6edf6;box-shadow:none}
 header.top .right button.theme:hover{background:#1b3a66}
@@ -538,7 +538,7 @@ html[data-theme=dark] .mgrp a{background:#111b2e;border-color:#22324d;border-lef
 html[data-theme=dark] .mgrp a b{color:#eef4ff}html[data-theme=dark] .mgrp a span{color:#8a9bb8}
 html[data-theme=dark] .mgrp a:hover,html[data-theme=dark] .mgrp a:focus-visible{background:var(--g);border-color:var(--g)}
 html[data-theme=dark] .mgrp a:hover b,html[data-theme=dark] .mgrp a:hover span{color:#fff}
-html[data-theme=dark] .heat a{border-color:rgba(255,255,255,.06);color:#dce6f5}
+html[data-theme=dark] .mheat a{border-color:rgba(255,255,255,.06);color:#dce6f5}
 html[data-theme=dark] ul.finds li.on{background:#3a2e0e;border-color:#e3a008}
 html[data-theme=dark] details.imp{background:#0f1f36;border-color:#24426b}html[data-theme=dark] details.imp summary{color:#9cc8ff}
 html[data-theme=dark] p.plain,html[data-theme=dark] details.lesson p.ex{background:#0f1f36;color:#dce6f5}
@@ -729,6 +729,7 @@ header.top .right button.clock.mkt:hover,header.top .right button.clock.mkt[aria
 .mrow .mt span{display:block;font-size:11.5px;color:#8a9bb8;white-space:nowrap}
 .mrow.open .mt span{color:#7ee29a}.mrow.lunch .mt span{color:#f2c45a}
 .mkt-pop .mfoot{font-size:11.5px;color:#6f82a0;margin:8px 8px 2px;line-height:1.5}
+html[data-theme=dark] .cond button.rm{background:#2a1418;border-color:#7a2a33;color:#ff8a8a}
 </style>
 </head>
 <body>
@@ -834,7 +835,7 @@ header.top .right button.clock.mkt:hover,header.top .right button.clock.mkt[aria
     <div class="seg" id="m-view"><button type="button" data-v="table" class="on">Table</button><button type="button" data-v="heat">Heatmap</button></div>
     <div class="seg hide" id="m-heatk"><button type="button" data-k="d1" class="on">1D</button><button type="button" data-k="m1">1M</button><button type="button" data-k="y1">1Y</button></div>
   </div>
-  <div class="heat hide" id="m-heat"></div>
+  <div class="mheat hide" id="m-heat"></div>
   <div class="tablewrap" style="max-height:none" id="m-tablebox"><table id="m-table"></table></div>
   <p class="note" id="m-empty"></p>
 </section>
@@ -3899,8 +3900,8 @@ function blockReturns(rets, size) {
       html += '<tr><th>' + a + '</th>';
       SLOWS.forEach(function (b, j) {
         var v = grid[i][j];
-        if (v === null) { html += '<td class="num" style="background:#f7f9fc;color:#9aa3b5">—</td>'; return; }
-        html += '<td class="num heat" data-a="' + a + '" data-b="' + b + '" style="background:' + color(v) + ';color:#111;cursor:pointer">' + (metric === 'sharpe' ? v.toFixed(2) : (v * 100).toFixed(0) + '%') + '</td>';
+        if (v === null) { html += '<td class="num" style="background:' + (isDark() ? '#0d1626' : '#f7f9fc') + ';color:' + (isDark() ? '#55647d' : '#9aa3b5') + '">—</td>'; return; }
+        html += '<td class="num heat" data-a="' + a + '" data-b="' + b + '" style="background:' + color(v) + ';color:' + (isDark() ? '#eef4ff' : '#111') + ';cursor:pointer">' + (metric === 'sharpe' ? v.toFixed(2) : (v * 100).toFixed(0) + '%') + '</td>';
       });
       html += '</tr>';
     });
