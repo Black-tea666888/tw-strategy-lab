@@ -39,7 +39,9 @@ try:
   pg.click('#imp-use'); pg.wait_for_timeout(900); ok('goes to the builder with it',pg.evaluate("location.hash")=='#/builder' and pg.evaluate("document.getElementById('bd-symbol').value").startswith('real:MY:2330') and '匯入' in pg.inner_text('#bd-money'),pg.inner_text('#bd-money')); pg.goto('http://localhost:8615/#/analyze'); pg.wait_for_timeout(500); pg.evaluate("document.getElementById('an-imp').open=true")
   for n,fl,v in (('OTC',otc,1000),('Yahoo',ya,1),('Investing',iv,0),('European',eu,1),('zh Investing',zhd,0)):
     m,x=imp(n,fl,'檔案'+n); vol=[r[5] for r in R]; ok(n,x and x['name'].startswith('檔案') and x['dates']==D and x['close']==C and x['open']==[r[1] for r in R] and (x['high']==[r[2] for r in R]) and (all(abs(a-q)<=(5001 if v==0 else 0) for a,q in zip(x['volume'],vol)) if v!=1000 else x['volume']==[q//1000 for q in vol]),(m,x and (x['name'],x['dates'][:2],x['close'][:2],x['high'][:2],(x['volume'] or [])[:2])))
-  m,x=imp('split',sp,'分割'); ok('warns about a split','1 天' in m and '分割' in m,m)
+  m,x=imp('split',sp,'分割'); ok('sees the split','4 股' in m and D[61] in m and '11%' not in m,m); pg.click('#imp-fix'); pg.wait_for_timeout(400); L=[y for y in json.loads(pg.evaluate("localStorage.getItem('twlab-mydata')")) if y['name']=='分割'][-1]
+  ok('puts the split right',all(abs(a-q/4)<.006 for a,q in zip(L['close'],C)) and not pg.is_visible('#imp-fix'),pg.inner_text('#imp-msg'))
+  gap=w('gap.csv','date,close\n'+''.join('%s,%s\n'%(r[0],round(r[4]*(.8 if i>60 else 1),2)) for i,r in enumerate(R))); m,x=imp('gap',gap,'缺口'); ok('a big drop is not called a split','1 天' in m and not pg.is_visible('#imp-fix'),m)
   m,_=imp('xls',xl,'x'); ok('explains Excel files','Excel' in m,m)
   m,_=imp('one',tw[0],'一個月'); ok('one month is too short','一次選多個' in m,m); pg.screenshot(path='/tmp/imp55.png')
   ok('no sideways scroll',pg.evaluate('document.documentElement.scrollWidth')<=390); b.close()
