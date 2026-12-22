@@ -97,7 +97,7 @@ try:
   ok('phone: rule editor starts closed',not pg.is_visible('#bd-run')); print('page height',pg.evaluate('document.documentElement.scrollHeight'),'cards at',pg.evaluate("document.getElementById('bd-cards').getBoundingClientRect().top+scrollY|0"))
   pg.locator('#bd-rules>summary').tap(); ok('opens on tap',pg.is_visible('#bd-run')); pg.reload(); pg.wait_for_timeout(2000); ok('choice remembered',pg.is_visible('#bd-run'))
   pg.goto('http://localhost:8696/#/check'); pg.wait_for_timeout(1500); a=pg.inner_text('#k-meta'); ok('check: score on arrival','SIMIDX' in a,a)
-  pg.evaluate("const e=document.getElementById('k-a');e.value=35;e.dispatchEvent(new Event('input',{bubbles:true}))"); pg.wait_for_timeout(700); ok('check: follows the slider','35/60' in pg.inner_text('#k-meta'))
+  pg.evaluate("const e=document.getElementById('k-a');e.value=10;e.dispatchEvent(new Event('input',{bubbles:true}))"); pg.wait_for_timeout(700); ok('check: follows the slider','10/20' in pg.inner_text('#k-meta'))
   pg.screenshot(path='/tmp/c45.png',full_page=True); pg.goto('http://localhost:8696/?z#/builder'); pg.evaluate("localStorage.removeItem('twlab-open-bd-rules')"); pg.reload(); pg.wait_for_timeout(3500); pg.screenshot(path='/tmp/b45.png',full_page=True)
   b.close()
 finally: srv.kill()
