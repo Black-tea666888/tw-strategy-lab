@@ -767,7 +767,6 @@
 "Micro index futures (TMF size)":"微型指数期货（微台规格）",
 "The replay starts on a random past day. You only see prices up to the current replay day, then press \"Next day\" to move forward. Simulated only: no fee, no real money, no funding or payout, and not affiliated with any trading firm. Contracts follow Taiwan index futures sizes (TX, MTX, TMF) on the simulated index.":"回放从过去随机一天开始。你只看得到回放当天以前的价格，按「下一天」往前推进。纯模拟：不收费、不用真钱、没有资金或奖金，也与任何交易公司无关。合约采台指期规格（大台、小台、微台），交易的是模拟指数。",
 "Use your own data (real market prices and institutional flows)":"使用自己的资料（真实行情与三大法人）",
-"Export daily prices from your trading software or broker app, or download the CSV files yourself from the exchange website, then import them here. Your files are read only inside this browser. They are never uploaded or shared.":"从你的看盘软体或券商 App 汇出日 K 资料，或自己到交易所网站下载 CSV 档，再汇入这里。档案只在这个浏览器里读取，不会上传或分享。",
 "Name for this data":"资料名称",
 "Daily prices (CSV)":"日 K 资料（CSV）",
 "Institutional flows, optional (CSV)":"三大法人买卖超，可不选（CSV）",
@@ -971,7 +970,6 @@
 "SMA crossover, simulated data":"均线交叉，模拟资料",
 "default parameters, simulated data":"预设设置，模拟资料",
 "World markets":"全球市场",
-"Columns are detected automatically. Prices: date, open, high, low, close, volume (Chinese column names from Taiwan exchange downloads also work). Flows: date, foreign, trust, dealer. Dates may be 2026-12-01, 2026/12/01, 20261201 or 115/12/01. At least 60 trading days are needed for the indicators.":"栏位会自动辨识。行情：日期、开盘、最高、最低、收盘、成交量或成交金额。三大法人：日期、外资、投信、自营商。日期可以是 2026-12-01、2026/12/01、20261201 或民国 115/12/01。指标至少需要 60 个交易日。",
 "Notify me on this device":"在这台设备通知我",
 "Notifications are on for this device.":"这台设备已开启通知。",
 "Notifications are blocked in this browser's settings.":"浏览器设置屏蔽了通知。",
@@ -1265,5 +1263,13 @@
 "Tap a row to open that strategy.":"点一行就能打开那个策略。",
 "▶ Watch a quick demo":"▶ 看快速示范",
 "Try it yourself":"换你试试",
-"An AI analyst can explain any page when you ask.":"看不懂的地方，随时可以问 AI 分析师。"
+"An AI analyst can explain any page when you ask.":"看不懂的地方，随时可以问 AI 分析师。",
+"Taiwan stocks: on the exchange website open \"Daily trading info of a stock\", download the CSV for each month, then choose all the files here at once. Files from broker apps, Yahoo Finance and Investing.com also work. They are read only inside this browser and never uploaded.":"台股：到证交所网站的「个股日成交资讯」，把每个月的 CSV 下载下来，再到这里一次选取全部文件。券商 App、Yahoo 财经、Investing.com 的文件也可以。文件只在这个浏览器里读取，不会上传。",
+"At least 60 trading days are needed, about three monthly files. Columns, dates and Chinese encoding are detected automatically.":"至少要 60 个交易日，大约三个月的文件。字段、日期格式和中文编码会自动识别。",
+"This is an Excel file. Save it as CSV first, then choose the CSV.":"这是 Excel 文件。请先另存为 CSV，再选那个 CSV。",
+"{n} days moved more than 11%, for example {d}. That is more than the Taiwan daily limit, so it may be a share split or an ex-dividend day, and results around it may be wrong.":"有 {n} 天的涨跌超过 11%，例如 {d}。这超过台股的涨跌幅限制，可能是股票分割或除权息，附近的结果可能不准。",
+"{k} files read.":"已读取 {k} 个文件。",
+"Only {n} trading days found; at least 60 are needed. You can choose several files at once.":"只找到 {n} 个交易日，至少要 60 天。可以一次选多个文件。",
+"Use real prices from my own files":"用自己的真实行情",
+"Test it in the strategy builder":"拿去建立策略测试"
 }
