@@ -1262,5 +1262,8 @@
 "Test the same rule on more symbols, or use shorter periods so it trades more often.":"把同一条规则放到更多股票上测，或缩短天数让它多交易几次。",
 "What to try:":"可以试：",
 "My strategies on {s}":"我的策略在 {s} 的成绩",
-"Tap a row to open that strategy.":"点一行就能打开那个策略。"
+"Tap a row to open that strategy.":"点一行就能打开那个策略。",
+"▶ Watch a quick demo":"▶ 看快速示范",
+"Try it yourself":"换你试试",
+"An AI analyst can explain any page when you ask.":"看不懂的地方，随时可以问 AI 分析师。"
 }
