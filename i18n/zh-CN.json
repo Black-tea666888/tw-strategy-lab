@@ -1231,7 +1231,6 @@
 "Simply holding would give {h}. Simulated prices.":"买了不动会是 {h} 元。模拟价格，没有计入成本。",
 "Buying every stock equally would give {h}. Simulated prices.":"平均买进全部股票会是 {h} 元。模拟价格，没有计入成本。",
 "Simply holding would give {h}. Simulated prices; the strategy pays fees.":"买了不动会是 {h} 元。模拟价格，策略已扣手续费。",
-"Simply holding would give {h}. Your imported prices; the strategy pays fees.":"买了不动会是 {h} 元。使用你导入的价格，策略已扣手续费。",
 "This site has prices and volume only, so rules about {x} cannot be tested.":"这里只有价格和成交量，没有「{x}」的数据，所以没办法测试。",
 "To invest a fixed amount every month, use the Dollar-cost averaging page.":"想每月固定投入，请用「定期定额」页。",
 "Also say when to buy, for example \"buy when RSI is below 30, hold for 30 days\".":"还要写什么时候买，例如「RSI 低于 30 买进，持有 30 天」。",
@@ -1271,5 +1270,10 @@
 "{k} files read.":"已读取 {k} 个文件。",
 "Only {n} trading days found; at least 60 are needed. You can choose several files at once.":"只找到 {n} 个交易日，至少要 60 天。可以一次选多个文件。",
 "Use real prices from my own files":"用自己的真实行情",
-"Test it in the strategy builder":"拿去建立策略测试"
+"Test it in the strategy builder":"拿去建立策略测试",
+"Simply holding would give {h}. Your imported prices, without dividends; the strategy pays Taiwan fees.":"买了不动会是 {h} 元。使用你导入的价格，不含股利；策略已扣台股手续费和税。",
+"On {d} the price changed as in a {a}-for-{b} split.":"{d} 的价格变化像是股票分割（{b} 股变 {a} 股）。",
+"Adjust for the split":"还原分割前的价格",
+"Prices before {d} were adjusted for the split.":"已还原 {d} 之前的价格。",
+"You can also test your own real price files.":"也可以导入你自己的真实行情来测。"
 }
