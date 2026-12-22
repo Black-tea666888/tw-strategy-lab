@@ -22,9 +22,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://black-tea666888.github.io/tw-strategy-lab/assets/og.png">
-<script>try{var tm=localStorage.getItem('twlab-theme');if(tm!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<script>try{var tm=localStorage.getItem('twlab-theme');if(tm!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+// Chinese readers do not see a flash of English while the page starts.
+(function(){var l='';try{l=localStorage.getItem('twlab-lang')||''}catch(e){}if(/^zh/i.test(l||navigator.language||'')){var h=document.documentElement;h.className+=' lw';setTimeout(function(){h.classList.remove('lw')},4000)}})();</script>
 <style>
 *{box-sizing:border-box}
+html.lw body>*{visibility:hidden}
+main{min-height:100vh}
 body{margin:0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d2433;background:#fff;line-height:1.6;font-size:15px}
 a{color:#1f6feb}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -2317,10 +2321,11 @@ function blockReturns(rets, size) {
     if (!Object.prototype.hasOwnProperty.call(I18N, code) || I18N[code]) return Promise.resolve();
     return fetch('i18n/' + code + '.json').then(function (r) { if (!r.ok) throw new Error('i18n'); return r.json(); }).then(function (j) { I18N[code] = Object.assign(j, I18N_PEND[code] || {}); });
   }
+  var langWait = false;
   function setLangAsync(code) { return loadLang(code).then(function () { setLang(code); }, function () { setLang('en'); }); }
   function setLang(code) {
     lang = HTML_LANG[code] ? code : 'en';
-    try { localStorage.setItem('twlab-lang', lang); } catch (e) { /* storage unavailable */ }
+    if (!langWait) try { localStorage.setItem('twlab-lang', lang); } catch (e) { /* storage unavailable */ }
     document.documentElement.lang = HTML_LANG[lang];
     document.title = t(TITLE_EN);
     ['s-symbol', 'o-symbol', 'c-symbol', 'k-symbol'].forEach(function (id) { fillSymbolSelect($(id)); });
@@ -2338,6 +2343,7 @@ function blockReturns(rets, size) {
     bdState = null; checkMode(false); bdFillSaved(); bdFillPresets(); if ($('bd-entry').children.length) bdPlain();
     route();
     document.querySelectorAll('select').forEach(cselSync);
+    if (!langWait) document.documentElement.classList.remove('lw');
   }
 
   // ---------- helpers ----------
@@ -6182,7 +6188,7 @@ function blockReturns(rets, size) {
   document.querySelectorAll('input[type=range]').forEach(rangeFill);
   $('theme-btn').addEventListener('click', function () { setTheme(!isDark()); });
   route();
-  if (I18N[lang] === null) { var wantLang = lang; lang = 'en'; setLang('en'); setLangAsync(wantLang); } else setLang(lang);
+  if (I18N[lang] === null) { var wantLang = lang; lang = 'en'; langWait = true; setLang('en'); langWait = false; setLangAsync(wantLang); } else setLang(lang);
   themeUI();
   loadReal();
 })();
