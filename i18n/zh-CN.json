@@ -435,7 +435,6 @@
 "Amount invested":"累计投入",
 "Lump sum on day one":"第一天单笔投入",
 "Purchases":"买进纪录",
-"Buys on the first trading day of each month at that day's close, after fees from the paper trading schedule. Whole shares unless fractional shares are allowed; unspent cash carries to the next month.":"每月第一个交易日以当日收盘价买进，并扣除模拟交易的费用。除非允许零碎股，否则只买整股；未用完的现金留到下个月。",
 "Total invested":"总投入",
 "Value now":"目前市值",
 "Gain":"损益",
@@ -1216,8 +1215,6 @@
 "A sudden price gap can make the loss bigger.":"若价格突然跳空，亏损可能更大。",
 "{l} lot":"{l} 手",
 "Put in {a} and about {y} years later you have {b}. At the lowest point it was worth {w}.":"放入 {a} 元，约 {y} 年后变成 {b} 元；中途最低剩 {w} 元。",
-"Simply holding would give {h}. Simulated prices, after fees.":"买了不动会是 {h} 元。模拟价格，已扣手续费。",
-"Simply holding would give {h}. Your imported prices, after fees.":"买了不动会是 {h} 元。使用你导入的价格，已扣手续费。",
 "A sharp fall: prices dropped {v} from the high on {h} to the low on {d}.":"急跌：从 {h} 的高点到 {d} 的低点，下跌 {v}。",
 "A strong rise: prices gained {v} from the low on {h} to the high on {d}.":"急涨：从 {h} 的低点到 {d} 的高点，上涨 {v}。",
 "Buying pressure lasted: {n} up days in a row.":"买盘持续：连续上涨 {n} 天。",
@@ -1231,5 +1228,13 @@
 "Only {n} earlier or later matches: too few to conclude anything.":"其他时候只出现过 {n} 次，次数太少，不能下结论。",
 "Other matches":"其他时候出现",
 "The volume condition has no exact match in the builder, so it was left out.":"成交量条件在「建立策略」没有完全对应的项目，所以没有带过去。",
-"How many times the same setup appeared outside the period you circled (at least 10 days apart).":"在你圈的期间以外，相同型态出现过几次（每次至少间隔 10 天）。"
+"How many times the same setup appeared outside the period you circled (at least 10 days apart).":"在你圈的期间以外，相同型态出现过几次（每次至少间隔 10 天）。",
+"Buys on the first trading day of each month at that day's close. Taiwan commission is 0.1425% with a minimum of 1, as is common for monthly plans; the lump sum pays commission too. Whole shares unless fractional shares are allowed; unspent cash carries over to the next month.":"每月第一个交易日以当日收盘价买进。台股手续费 0.1425%，最低 1 元（定期定额常见的收费）；单笔投入也会扣手续费。除非允许零碎股，否则只买整股；没用完的现金留到下个月。",
+"Buying every stock equally would give {h}. Simulated prices; the portfolio pays fees.":"平均买进全部股票会是 {h} 元。模拟价格，投资组合已扣手续费。",
+"Put in {a} a month and after {n} months you have paid in {i}. It is now worth {b}.":"每月投入 {a} 元，{n} 个月共投入 {i} 元，现在值 {b} 元。",
+"Investing it all on day one would give {h}. Simulated prices, after fees.":"如果第一天就全部投入，会是 {h} 元。模拟价格，已扣手续费。",
+"Simply holding would give {h}. Simulated prices.":"买了不动会是 {h} 元。模拟价格，没有计入成本。",
+"Buying every stock equally would give {h}. Simulated prices.":"平均买进全部股票会是 {h} 元。模拟价格，没有计入成本。",
+"Simply holding would give {h}. Simulated prices; the strategy pays fees.":"买了不动会是 {h} 元。模拟价格，策略已扣手续费。",
+"Simply holding would give {h}. Your imported prices; the strategy pays fees.":"买了不动会是 {h} 元。使用你导入的价格，策略已扣手续费。"
 }
