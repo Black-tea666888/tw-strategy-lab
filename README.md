@@ -1,6 +1,6 @@
 # Test suite for TW Strategy Lab
 
-Not deployed. `bash install.sh`, then `bash /tmp/runall.sh` (about 20 minutes, prints `ALLDONE fail=N`; 0 means all passed).
+Not deployed. `bash install.sh`, then `bash /tmp/runall.sh` (about 5 minutes, four tests at a time, prints `ALLDONE fail=N`; 0 means all passed).
 
 - `suite/` browser tests, run in order by `tools/runall.sh`
 - `tools/chk.sh` syntax check after an edit (seconds)
