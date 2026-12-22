@@ -1236,5 +1236,9 @@
 "Simply holding would give {h}. Simulated prices.":"买了不动会是 {h} 元。模拟价格，没有计入成本。",
 "Buying every stock equally would give {h}. Simulated prices.":"平均买进全部股票会是 {h} 元。模拟价格，没有计入成本。",
 "Simply holding would give {h}. Simulated prices; the strategy pays fees.":"买了不动会是 {h} 元。模拟价格，策略已扣手续费。",
-"Simply holding would give {h}. Your imported prices; the strategy pays fees.":"买了不动会是 {h} 元。使用你导入的价格，策略已扣手续费。"
+"Simply holding would give {h}. Your imported prices; the strategy pays fees.":"买了不动会是 {h} 元。使用你导入的价格，策略已扣手续费。",
+"This site has prices and volume only, so rules about {x} cannot be tested.":"这里只有价格和成交量，没有「{x}」的数据，所以没办法测试。",
+"To invest a fixed amount every month, use the Dollar-cost averaging page.":"想每月固定投入，请用「定期定额」页。",
+"Also say when to buy, for example \"buy when RSI is below 30, hold for 30 days\".":"还要写什么时候买，例如「RSI 低于 30 买进，持有 30 天」。",
+"Say how much, for example \"falls 5%\" or \"10% below the 60-day average\".":"要写清楚跌多少，例如「单日跌 5%」或「低于季线 10%」。"
 }
