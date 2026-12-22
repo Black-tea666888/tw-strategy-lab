@@ -13,7 +13,7 @@ try:
     print(L,'tw-col',pg.evaluate("document.body.classList.contains('tw-col')"),'tape up',tu, pg.get_attribute('#col-btn','title'))
     pg.click('#col-btn'); pg.wait_for_timeout(200); print(' after toggle',pg.evaluate("document.body.classList.contains('tw-col')"))
     pg.goto('http://localhost:8648/#/analyze'); pg.wait_for_timeout(1200); print(' an-col',pg.input_value('#an-col'))
-    pg.select_option('#an-col','asia'); pg.wait_for_timeout(200); print(' after an-col asia',pg.evaluate("document.body.classList.contains('tw-col')"))
+    pg.evaluate("const e=document.getElementById('an-col');e.value='asia';e.dispatchEvent(new Event('change'))"); pg.wait_for_timeout(200); print(' after an-col asia',pg.evaluate("document.body.classList.contains('tw-col')"))
   b.close()
 finally: srv.kill()
 print('errs',errs)
