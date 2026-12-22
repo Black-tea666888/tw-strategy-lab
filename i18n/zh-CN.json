@@ -260,7 +260,7 @@
 "Mixed: some results may be luck.":"好坏参半：部分结果可能是运气。",
 "Fragile: likely overfit to this data.":"脆弱：很可能对这段数据过拟合。",
 "Fails: no evidence of a real edge.":"不及格：没有真正优势的证据。",
-"Bars: Sharpe of 200 random entry timings. Dark line: this strategy ({v}).":"柱：200 组随机入场的报酬风险比。深色线：本策略（{v}）。",
+"Bars: Sharpe of 200 random entry timings. Dark line: this strategy ({v}).":"长条是 200 次随机进场的报酬风险比，橙线是这个策略（{v}）。橙线越靠右，越不像是运气。",
 "Check a strategy in one click":"一键健检",
 "Score any rule from 0 to 100 on five overfitting tests.":"用五项过拟合检验为任何规则打 0 到 100 分。",
 "End-of-day data only. No live trading, no order routing, no investment advice.":"仅有每日收盘数据。不提供实时交易、下单或投资建议。",
@@ -905,7 +905,7 @@
 "Volume vs {n}-day average (×)":"成交量 ÷ {n} 日均量（倍）",
 "This market has no volume data. Pick a symbol from the simulated market list to use volume rules.":"这个市场没有成交量数据。要用成交量规则，请改选「模拟市场」列表里的股票。",
 "Is this result trustworthy?":"这个结果可信吗？",
-"Five tests: out-of-sample, nearby settings, double costs, random timing, risk vs buy & hold.":"五项测试：后段、相近设置、双倍成本、随机进场、与买进持有比风险。",
+"Five tests: out-of-sample, nearby settings, double costs, random timing, risk vs buy & hold.":"五项测试：没看过的数据、相近设置、双倍成本、随机进场、与买进持有比风险。",
 "Check this strategy":"健检这个策略",
 "{p} of {n} nearby settings (±30%) are profitable.":"{n} 组相近设置（±30%）中有 {p} 组赚钱。",
 "Enough trades":"交易次数足够",
@@ -1063,7 +1063,7 @@
 "The other rule, in one sentence":"用一句话描述另一个规则",
 "Would other settings work better?":"换一组设置会更好吗？",
 "Tries nearby settings on the first 70% of the data, then shows how the winner did on the last 30% it never saw.":"先用前 70% 的数据试相近设置，再看胜出的那组在没看过的后 30% 表现如何。",
-"Tune this strategy":"自动调参",
+"Tune this strategy":"自动找更好的设置",
 "Returns by month":"每月报酬（%）",
 "Year":"年",
 "Whole year":"全年",
@@ -1160,5 +1160,9 @@
 "TWD 500,000":"50 万",
 "TWD 1,000,000":"100 万",
 "TWD 2,000,000":"200 万",
-"More for this stock":"用这只做更多"
+"More for this stock":"用这只做更多",
+"Close position":"平仓",
+"Change the rule":"调整规则",
+"Save or share":"保存或分享",
+"Strong overall, but {n} of 5 tests did not pass.":"整体不错，但五项中有 {n} 项没通过。"
 }
