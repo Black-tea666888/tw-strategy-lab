@@ -873,7 +873,7 @@
 "Free · Simulated data · Educational":"免费 · 模拟资料 · 教育用途",
 "Describe a strategy in one sentence. See the backtest in seconds.":"一句话描述策略，几秒看到回测。",
 "Build, backtest, score and understand trading rules without code. Every result records its parameters, costs and out-of-sample split.":"不用写程序，就能建立、回测、评分并看懂交易规则。每个结果都记录设置、成本与后段验证。",
-"e.g. Buy when the 20-day MA crosses above the 60-day MA":"例如：月线站上季线买进，跌破月线卖出",
+"e.g. Buy when the 20-day MA crosses above the 60-day MA":"例如：站上季线买进，跌破卖出",
 "e.g. Buy when RSI falls below 30, sell above 70, stop loss 8%":"例如：RSI 跌破 30 买进，突破 70 卖出，止损 8%",
 "Build & test":"开始测试",
 "Describe it in one sentence":"用一句话描述",
