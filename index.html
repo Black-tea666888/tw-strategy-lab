@@ -3048,9 +3048,9 @@ function blockReturns(rets, size) {
       var mo = d.dates[i].slice(0, 7);
       if (mo !== lastMonth) {
         lastMonth = mo; cash += amt; inv += amt;
-        var budget = cash, f0 = (mkt === 'TW' || mkt === 'SIM') ? Math.max(1, Math.round(budget * 0.001425)) : fees(mkt, 'buy', budget, sym).total;
+        var budget = cash, f0 = (mkt === 'TW' || mkt === 'SIM') ? Math.max(1, Math.floor(budget * 0.001425)) : fees(mkt, 'buy', budget, sym).total;
         var q = frac ? (budget - f0) / p[i] : Math.floor((budget - f0) / p[i]);
-        if (q > 0) { var cost = q * p[i], fe = (mkt === 'TW' || mkt === 'SIM') ? Math.max(1, Math.round(cost * 0.001425)) : fees(mkt, 'buy', cost, sym).total; if (cost + fe > cash) { q = frac ? q * 0.999 : q - 1; cost = q * p[i]; } if (q > 0) { cash -= cost + fe; sh += q; fee += fe; buys.push({ date: d.dates[i], px: p[i], q: q, cost: cost + fe, total: sh }); } }
+        if (q > 0) { var cost = q * p[i], fe = (mkt === 'TW' || mkt === 'SIM') ? Math.max(1, Math.floor(cost * 0.001425)) : fees(mkt, 'buy', cost, sym).total; if (cost + fe > cash) { q = frac ? q * 0.999 : q - 1; cost = q * p[i]; } if (q > 0) { cash -= cost + fe; sh += q; fee += fe; buys.push({ date: d.dates[i], px: p[i], q: q, cost: cost + fe, total: sh }); } }
       }
       invS[i] = inv; valS[i] = sh * p[i] + cash;
     }
@@ -3596,7 +3596,7 @@ function blockReturns(rets, size) {
   function isEtf(sym) { return /^(SIM)?00\d\d/.test(sym) || sym === 'SPY'; }
   function fees(mkt, side, value, sym) {
     var c = 0, tx = 0;
-    if (mkt === 'TW' || mkt === 'SIM') { c = Math.max(20, Math.round(value * 0.001425)); if (side === 'sell') tx = Math.round(value * (isEtf(sym) ? 0.001 : 0.003)); }
+    if (mkt === 'TW' || mkt === 'SIM') { c = Math.max(20, Math.floor(value * 0.001425)); if (side === 'sell') tx = Math.floor(value * (isEtf(sym) ? 0.001 : 0.003)); /* brokers drop fractions of a dollar */ }
     else if (mkt === 'HK') { c = value * 0.001; tx = Math.ceil(value * 0.001); }
     else if (mkt === 'CN') { c = Math.max(5, value * 0.0003); if (side === 'sell') tx = value * 0.0005; }
     else if (mkt === 'UK') { c = value * 0.0005; if (side === 'buy') tx = value * 0.005; }
