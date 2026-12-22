@@ -6,4 +6,5 @@ python3 - <<'P' || python3 -m playwright install chromium
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p: p.chromium.launch().close()
 P
+python3 /tmp/fixtures.py
 echo installed
