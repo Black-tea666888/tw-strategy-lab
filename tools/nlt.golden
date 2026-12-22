@@ -37,7 +37,7 @@ MACD 大於 0 買進，小於 0 賣出
 每月1號買進 
     => null
 成交量大於5日均量2倍且收紅買進，跌破10日線賣出 
-    => 買[and] vratio5 gt value2 | 賣[or] close xb sma10   略過: 收紅
+    => 買[and] vratio5 gt value2 & chg1 gt value0 | 賣[or] close xb sma10
 跌破月線或虧損5%賣出，站上月線買進 
     => 買[and] close xa sma20 | 賣[or] close xb sma20 損5
 均線黃金交叉買進 
