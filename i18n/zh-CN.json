@@ -1253,5 +1253,14 @@
 "Buy after 3 consecutive down days, sell after 5 days":"连续三天下跌买进，5 天后卖出",
 "Buy when a KD golden cross happens below 20, sell on a KD death cross":"KD 在 20 以下黄金交叉买进，死亡交叉卖出",
 "Buy when price crosses above the 60-day MA, stop loss 8%, take profit 20%":"站上季线买进，止损 8%，止盈 20%",
-"Buy when RSI is below 30, sell after one month":"RSI 低于 30 买进，持有一个月"
+"Buy when RSI is below 30, sell after one month":"RSI 低于 30 买进，持有一个月",
+"The rule did well only on the older part. Simplify it: fewer conditions and rounder numbers. Do not keep changing it until this passes, because that is fitting too.":"这条规则只在前面那段好用。试着简化：少一点条件、用整数的天数。不要一直改到通过为止，那样也只是在凑答案。",
+"Small changes in the numbers change the result a lot. Pick numbers from the middle of a range where most neighbours also make money.":"数字稍微一改，结果就差很多。选「左右相邻的设置也都赚钱」那一带的中间值。",
+"Fees eat most of the profit. Trade less often: use longer averages or a longer holding time.":"获利大多被手续费吃掉。减少买卖次数：用更长的均线，或抱久一点。",
+"Buying on random days did about as well, so the entry adds little. Try a condition that says something new, such as volume or the direction of the 60-day average.":"随便挑日子买，结果也差不多，表示进场条件没什么帮助。试着加上不同性质的条件，例如成交量，或季线的方向。",
+"For the risk taken, simply holding was better. A stop loss or staying out while price is below its long average can reduce the falls.":"以承受的风险来说，买了不动还比较划算。可以加止损，或在股价低于长均线时不进场，减少下跌。",
+"Test the same rule on more symbols, or use shorter periods so it trades more often.":"把同一条规则放到更多股票上测，或缩短天数让它多交易几次。",
+"What to try:":"可以试：",
+"My strategies on {s}":"我的策略在 {s} 的成绩",
+"Tap a row to open that strategy.":"点一行就能打开那个策略。"
 }
