@@ -1217,5 +1217,19 @@
 "{l} lot":"{l} 手",
 "Put in {a} and about {y} years later you have {b}. At the lowest point it was worth {w}.":"放入 {a} 元，约 {y} 年后变成 {b} 元；中途最低剩 {w} 元。",
 "Simply holding would give {h}. Simulated prices, after fees.":"买了不动会是 {h} 元。模拟价格，已扣手续费。",
-"Simply holding would give {h}. Your imported prices, after fees.":"买了不动会是 {h} 元。使用你导入的价格，已扣手续费。"
+"Simply holding would give {h}. Your imported prices, after fees.":"买了不动会是 {h} 元。使用你导入的价格，已扣手续费。",
+"A sharp fall: prices dropped {v} from the high on {h} to the low on {d}.":"急跌：从 {h} 的高点到 {d} 的低点，下跌 {v}。",
+"A strong rise: prices gained {v} from the low on {h} to the high on {d}.":"急涨：从 {h} 的低点到 {d} 的高点，上涨 {v}。",
+"Buying pressure lasted: {n} up days in a row.":"买盘持续：连续上涨 {n} 天。",
+"RSI rose above 70 on {n} days (highest {v} on {d}), a level often read as overbought.":"RSI 有 {n} 天高于 70（{d} 最高 {v}），常被视为超买。",
+"The close made a new 60-day high on {n} days.":"收盘价有 {n} 天创下 60 日新高。",
+"Highest RSI (14)":"最高 RSI（14）",
+"RSI (14) above {v}":"RSI (14) 高于 {v}",
+"a new 60-day closing high":"收盘创 60 日新高",
+"Any day, for comparison: 5 days later {a} (up {x} of the time), 10 days {b} ({y}), 20 days {c} ({z}).":"对照「随便哪一天买」：5 天后平均 {a}（上涨概率 {x}）、10 天后 {b}（{y}）、20 天后 {c}（{z}）。",
+"The figures above leave out the period you circled, so it cannot confirm itself.":"上面的统计不含你圈的这段，避免自己证明自己。",
+"Only {n} earlier or later matches: too few to conclude anything.":"其他时候只出现过 {n} 次，次数太少，不能下结论。",
+"Other matches":"其他时候出现",
+"The volume condition has no exact match in the builder, so it was left out.":"成交量条件在「建立策略」没有完全对应的项目，所以没有带过去。",
+"How many times the same setup appeared outside the period you circled (at least 10 days apart).":"在你圈的期间以外，相同型态出现过几次（每次至少间隔 10 天）。"
 }
