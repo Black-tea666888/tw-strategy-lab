@@ -5222,6 +5222,7 @@ function blockReturns(rets, size) {
         var s = pr[0], o = pr[1], lv = s[0] === 'value' && ['rsi', 'k', 'd'].indexOf(o[0]) >= 0, key = (s[0] === 'd' ? 'k' : s[0]) + ':' + s[1];
         if ((per.indexOf(s[0]) < 0 && !lv) || seen[key]) return; seen[key] = 1;
         var v = lv ? [-15, -10, -5, 0, 5, 10, 15].map(function (d) { return s[1] + d; }).filter(function (x) { return x > 0 && x < 100; }) : [0.5, 0.65, 0.8, 1, 1.25, 1.5, 2].map(function (f) { return Math.max(2, Math.round(s[1] * f)); }).filter(function (x) { return x <= 250 || x === s[1]; });
+        if (v.indexOf(s[1]) < 0) v.push(s[1]); v.sort(function (x, y) { return x - y; }); // the user's own number is always one of those tried
         out.push({ kind: s[0], n: s[1], vals: v.filter(function (x, i) { return v.indexOf(x) === i; }), name: lv ? t('{k} level', { k: o[0] === 'rsi' ? 'RSI' : 'KD' }) : s[0] === 'k' || s[0] === 'd' ? 'KD' : s[0] === 'sma' ? t('SMA') : s[0] === 'ema' ? t('EMA') : s[0] === 'rsi' ? 'RSI' : s[0] === 'hi' ? t('N-day high') : s[0] === 'lo' ? t('N-day low') : s[0] === 'vratio' ? t('Average volume days') : specText([s[0], s[1]]).replace(/\s*\(?\d+\)?/, '') });
       });
     });
