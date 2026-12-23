@@ -1162,9 +1162,14 @@ body.landing main .hero .nl-chips button.chip:hover:not(:disabled),body.landing 
 body.tw-col .sig[data-low=macd] .ss.pos,body.tw-col .sig[data-low=ma] .ss.pos{color:#c4302b}body.tw-col .sig[data-low=macd] .ss.neg,body.tw-col .sig[data-low=ma] .ss.neg{color:#1a7f37}
 html[data-theme=dark] body.tw-col .sig[data-low=macd] .ss.pos,html[data-theme=dark] body.tw-col .sig[data-low=ma] .ss.pos{color:#ff6b6b}html[data-theme=dark] body.tw-col .sig[data-low=macd] .ss.neg,html[data-theme=dark] body.tw-col .sig[data-low=ma] .ss.neg{color:#4ade80}
 body.tw-col .mbars i.u{background:#e0483f}body.tw-col .mbars i.d{background:#1f9d4d}
-.seed{display:none}footer.foot .cols>div{min-width:0}@media(max-width:980px){footer.foot{padding-top:18px}footer.foot .cols{grid-template-columns:1fr}footer.foot .cols>div:not(:last-child){display:none}footer.foot .copy{margin-top:12px}}.ins-more{margin:0}.ins-more>.ins{margin-top:8px}#c-table td:first-child,#c-table td:nth-child(2){white-space:nowrap}@media(max-width:600px){#o-grid th,#o-grid td{padding:10px 3px;font-size:12px;text-align:center}#o-grid{min-width:0!important;width:100%!important;table-layout:fixed}#o-grid th,#o-grid td{min-width:0!important}}.fold.deep{margin-top:22px}.fold.deep>h2:first-of-type{margin-top:10px}
+.seed{display:none}footer.foot .cols>div{min-width:0}@media(max-width:980px){footer.foot{padding-top:18px}footer.foot .cols{grid-template-columns:1fr}footer.foot .cols>div:not(:last-child){display:none}footer.foot .copy{margin-top:12px}}.ins-more{margin:0;grid-column:1/-1}.ins-more>.ins{margin-top:8px;width:100%}#c-table td:first-child,#c-table td:nth-child(2){white-space:nowrap}@media(max-width:600px){#o-grid th,#o-grid td{padding:10px 3px;font-size:12px;text-align:center}#o-grid{min-width:0!important;width:100%!important;table-layout:fixed}#o-grid th,#o-grid td{min-width:0!important}}.fold.deep{margin-top:22px}.fold.deep>h2:first-of-type{margin-top:10px}
 button.star,.acct-btn,#acct-btn{position:relative}button.star:after{content:"";position:absolute;inset:-10px -8px}
 @media(hover:none) and (max-width:980px){input[type=text],input[type=number],input[type=email],input[type=password],input[type=search]{font-size:16px!important}#acct-btn{min-height:40px}.vs-box summary{padding:10px 0}.bdh select.join,.bdh .csel-btn{min-height:40px!important}body.typing #tabbar,body.typing #ai-fab{opacity:0;pointer-events:none;transform:translateY(24px)}}
+/* cards always fill their rows */
+@media(max-width:600px){.cards:is([data-n="2"],[data-n="4"],[data-n="6"],[data-n="8"])>.card.card:last-child{grid-column:1/-1}}
+@media(min-width:601px){.cards[data-n="3"]{grid-template-columns:repeat(4,1fr)}.cards[data-n="4"]{grid-template-columns:repeat(5,1fr)}.cards[data-n="5"]{grid-template-columns:repeat(6,1fr)}.cards[data-n="6"]{grid-template-columns:repeat(6,1fr)}.cards[data-n="7"]{grid-template-columns:repeat(4,1fr)}.cards[data-n="6"]>.card.card:first-child:not(.open){grid-column:auto;padding:12px 14px}.cards[data-n="6"]>.card.card:first-child .v{font-size:21px}}
+@media(min-width:601px) and (max-width:980px){.cards:is([data-n="3"],[data-n="5"],[data-n="6"]){grid-template-columns:repeat(3,1fr)}.cards[data-n="4"]{grid-template-columns:repeat(4,1fr)}.cards:is([data-n="3"],[data-n="4"])>.card.card:first-child:not(.open){grid-column:auto}.cards:is([data-n="3"],[data-n="4"])>.card.card:first-child .v{font-size:24px}.ctrl:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+@media(min-width:700px) and (max-width:980px){.tradegrid{grid-template-columns:300px minmax(0,1fr)}.tradegrid .cards.cards{grid-template-columns:1fr 1fr}.tradegrid .cards[data-n="3"]>.card.card:first-child{grid-column:1/-1}}
 /* phone: floating dock */
 @media (max-width:980px){
   .tabbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border:1px solid #dfe6f0;border-radius:22px;box-shadow:0 12px 34px -8px rgba(10,30,70,.35)}
@@ -2775,7 +2780,7 @@ function blockReturns(rets, size) {
   function gloss(k) { var g = GLOSS[k]; if (!g) return ''; return lang === 'zh-TW' ? g[1] : t(g[0]); }
   // Metric cards. Cards with an explanation (or an it.go action) open on click or Enter/Space.
   function cards(el, items) {
-    el._items = items;
+    el._items = items; el.dataset.n = items.length;
     el.innerHTML = items.map(function (it, i) {
       var cls = it.tone === 'pos' ? ' pos' : it.tone === 'neg' ? ' neg' : '', g = gloss(it.k), act = g || it.go;
       var v = String(it.v), tri = /^-\d/.test(v) ? '▼' : (it.tone === 'pos' && /^[+\d]/.test(v) && v !== '0.00%') ? '▲' : '';
@@ -3435,13 +3440,14 @@ function blockReturns(rets, size) {
     var fin = valS[n - 1], ret = inv ? fin / inv - 1 : 0, lump = lumpS[n - 1];
     var avgCost = sh ? (inv - cash) / sh : 0;
     $('dca-money').innerHTML = !buys.length ? '' : '<b>' + esc(t('Put in {a} a month and after {n} months you have paid in {i}. It is now worth {b}.', { a: Math.round(amt).toLocaleString('en-US'), n: Math.round(inv / amt), i: Math.round(inv).toLocaleString('en-US'), b: Math.round(fin).toLocaleString('en-US') })) + '</b> <span>' + esc(t('Investing it all on day one would give {h}. Simulated prices, after fees.', { h: Math.round(lump).toLocaleString('en-US') })) + '</span>';
+    var unit = ccy === 'TWD' ? '' : ccy;
     cards($('dca-cards'), [
-      { k: 'Total invested', v: cash0(inv, ccy), s: t('{n} monthly buys', { n: buys.length }) },
-      { k: 'Value now', v: cash0(fin, ccy), tone: tone(fin - inv) },
-      { k: 'Gain', v: cash0(fin - inv, ccy), tone: tone(fin - inv), s: pct(ret) },
+      { k: 'Total invested', v: cash0(inv, unit), s: t('{n} monthly buys', { n: buys.length }) },
+      { k: 'Value now', v: cash0(fin, unit), tone: tone(fin - inv) },
+      { k: 'Gain', v: cash0(fin - inv, unit), tone: tone(fin - inv), s: pct(ret) },
       { k: 'Average cost per share', v: avgCost.toFixed(2), s: t('Last close {v}', { v: p[n - 1].toFixed(2) }) },
-      { k: 'Lump sum on day one', v: cash0(lump, ccy), tone: tone(lump - inv), s: pct(inv ? lump / inv - 1 : 0) },
-      { k: 'Fees paid', v: cash0(fee, ccy) }
+      { k: 'Lump sum on day one', v: cash0(lump, unit), tone: tone(lump - inv), s: pct(inv ? lump / inv - 1 : 0) },
+      { k: 'Fees paid', v: cash0(fee, unit) }
     ]);
     var ser = [{ data: invS, color: '#8a94a6', width: 1.5 }, { data: lumpS, color: '#d9822b', width: 1.5 }, { data: valS, color: '#1f6feb', width: 2 }];
     dcaState = { series: ser, opts: function (k) { return { a: start, b: n - 1, dates: d.dates, log: false, shade: null, divider: null, zero: true, hover: k === null ? undefined : k, fmtY: function (v) { return v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(0) + 'k' : v.toFixed(0); } }; },
@@ -3984,6 +3990,8 @@ function blockReturns(rets, size) {
     return { comm: c, tax: tx, total: c + tx };
   }
   function lotOf(mkt) { return { TW: 1000, SIM: 1000, HK: 100, CN: 100, JP: 100, SG: 100 }[mkt] || 1; }
+  // Taiwan dollars have no cents: amounts are whole numbers, prices keep their decimals (money).
+  function cash(v, c, hide) { return c === 'TWD' ? (v <= -0.5 ? '-' : '') + Math.round(Math.abs(v)).toLocaleString('en-US') + (hide ? '' : ' TWD') : money(v, hide ? '' : c); }
   function money(v, c) { return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (c ? ' ' + c : ''); }
   function lastOf(sym) { var d = REAL.data[sym]; return d ? { px: d.close[d.close.length - 1], date: d.dates[d.dates.length - 1] } : null; }
   function realSel(sel, withFut) {
@@ -4050,10 +4058,10 @@ function blockReturns(rets, size) {
     var e = ptEstimate(); if (!e) return;
     var lot = lotOf(e.mkt);
     $('pt-lots').textContent = lot > 1 ? t('{l} lots + {o} odd shares (lot = {n})', { l: Math.floor(e.qty / lot), o: e.qty % lot, n: lot }) : '';
-    var rows = [[t('Last close'), money(e.last.px, e.ccy) + ' · ' + e.last.date], [t('Est. value'), money(e.val, e.ccy)], [t('Commission'), money(e.fe.comm, e.ccy)], [t('Tax / stamp duty'), money(e.fe.tax, e.ccy)],
-      [e.side === 'buy' ? t('Est. total cost') : t('Est. net proceeds'), money(e.side === 'buy' ? e.val + e.fe.total : e.val - e.fe.total, e.ccy)], [t('Available cash'), money((PT.cash[e.ccy] || 0) - ptHeld(e.ccy, e.sym).cash, e.ccy)], [t('Shares held'), String((PT.pos[e.sym] || { qty: 0 }).qty)]];
+    var rows = [[t('Last close'), money(e.last.px, e.ccy === 'TWD' ? '' : e.ccy) + ' · ' + e.last.date], [t('Est. value'), cash(e.val, e.ccy)], [t('Commission'), cash(e.fe.comm, e.ccy)], [t('Tax / stamp duty'), cash(e.fe.tax, e.ccy)],
+      [e.side === 'buy' ? t('Est. total cost') : t('Est. net proceeds'), cash(e.side === 'buy' ? e.val + e.fe.total : e.val - e.fe.total, e.ccy)], [t('Available cash'), cash((PT.cash[e.ccy] || 0) - ptHeld(e.ccy, e.sym).cash, e.ccy)], [t('Shares held'), String((PT.pos[e.sym] || { qty: 0 }).qty)]];
     var hd = ptHeld(e.ccy, e.sym);
-    if (hd.cash > 0 || hd.shares > 0) rows.push([t('Held for open orders'), (hd.cash > 0 ? money(hd.cash, e.ccy) : '') + (hd.cash > 0 && hd.shares > 0 ? ' · ' : '') + (hd.shares > 0 ? hd.shares + ' ' + t('Shares') : '')]);
+    if (hd.cash > 0 || hd.shares > 0) rows.push([t('Held for open orders'), (hd.cash > 0 ? cash(hd.cash, e.ccy) : '') + (hd.cash > 0 && hd.shares > 0 ? ' · ' : '') + (hd.shares > 0 ? hd.shares + ' ' + t('Shares') : '')]);
     $('pt-est').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }).join('');
     $('pt-submit').className = 'primary big ' + e.side;
   }
@@ -4070,7 +4078,7 @@ function blockReturns(rets, size) {
       else if (o.side === 'sell' && (PT.pos[e.sym] || { qty: 0 }).qty - hd.shares < o.qty) err = 'Insufficient shares.';
       else if (o.type === 'mkt') err = ptApplyFill(o, e.last.px, e.last.date);
       else { var c = e.last.px; if ((o.side === 'buy' && c <= o.lmt) || (o.side === 'sell' && c >= o.lmt)) err = ptApplyFill(o, c, e.last.date); else PT.open.push(o); }
-      if (err) { PT.seq--; $('pt-msg').textContent = t(err) + (hd.cash > 0 || hd.shares > 0 ? ' ' + t('Held for open orders') + ': ' + (o.side === 'buy' ? money(hd.cash, e.ccy) : hd.shares + ' ' + t('Shares')) + '.' : ''); } else { ptSave(); $('pt-msg').textContent = ''; }
+      if (err) { PT.seq--; $('pt-msg').textContent = t(err) + (hd.cash > 0 || hd.shares > 0 ? ' ' + t('Held for open orders') + ': ' + (o.side === 'buy' ? cash(hd.cash, e.ccy) : hd.shares + ' ' + t('Shares')) + '.' : ''); } else { ptSave(); $('pt-msg').textContent = ''; }
       $('pt-confirm').innerHTML = ''; renderPaper();
     });
     $('pt-cancel').addEventListener('click', function () { $('pt-confirm').innerHTML = ''; });
@@ -4089,10 +4097,10 @@ function blockReturns(rets, size) {
     var realized = PT.fills.reduce(function (a, f) { return a + (f.pnl && f.ccy === 'TWD' ? f.pnl : 0); }, 0);
     var upTW = pos.filter(function (r) { return r.ccy === 'TWD'; }).reduce(function (a, r) { return a + r.upl; }, 0);
     cards($('pt-cards'), [
-      { k: 'Equity (TWD)', v: money(eq.TWD), tone: tone(eq.TWD - PT_START.TWD), s: pct(eq.TWD / PT_START.TWD - 1) },
-      { k: 'Cash (TWD)', v: money(PT.cash.TWD) },
-      { k: 'Unrealized P&L (TWD)', v: money(upTW), tone: tone(upTW) },
-      { k: 'Realized P&L (TWD)', v: money(realized), tone: tone(realized) },
+      { k: 'Equity (TWD)', v: cash(eq.TWD, 'TWD', true), tone: tone(eq.TWD - PT_START.TWD), s: pct(eq.TWD / PT_START.TWD - 1) },
+      { k: 'Cash (TWD)', v: cash(PT.cash.TWD, 'TWD', true) },
+      { k: 'Unrealized P&L (TWD)', v: cash(upTW, 'TWD', true), tone: tone(upTW) },
+      { k: 'Realized P&L (TWD)', v: cash(realized, 'TWD', true), tone: tone(realized) },
       { k: 'Positions', v: String(pos.length), s: t('{n} open orders', { n: PT.open.length }) }
     ]);
     renderTable($('pt-pos'), [
@@ -4100,8 +4108,8 @@ function blockReturns(rets, size) {
       { k: 'qty', label: t('Shares'), num: true, f: String },
       { k: 'avg', label: t('Avg cost'), num: true, f: f2 },
       { k: 'last', label: t('Last close'), num: true, f: f2 },
-      { k: 'mv', label: t('Market value'), num: true, html: function (r) { return money(r.mv, r.ccy); } },
-      { k: 'upl', label: t('Unrealized P&L'), num: true, html: function (r) { return '<span class="' + (r.upl >= 0 ? 'up' : 'dn') + '">' + money(r.upl) + '</span>'; } },
+      { k: 'mv', label: t('Market value'), num: true, html: function (r) { return cash(r.mv, r.ccy); } },
+      { k: 'upl', label: t('Unrealized P&L'), num: true, html: function (r) { return '<span class="' + (r.upl >= 0 ? 'up' : 'dn') + '">' + cash(r.upl, r.ccy, true) + '</span>'; } },
       { k: 'uplp', label: '%', num: true, html: function (r) { return signed(r.uplp); } },
       { k: 'sym', label: '', html: function (r) { return '<button type="button" class="mini" data-close="' + esc(r.sym) + '">' + esc(t('Close position')) + '</button>'; } }
     ], pos, null);
@@ -4123,8 +4131,8 @@ function blockReturns(rets, size) {
       { k: 'date', label: t('Date') }, { k: 'sym', label: t('Symbol') },
       { k: 'side', label: t('Side'), html: function (r) { return '<span class="' + (r.side === 'buy' ? 'up' : 'dn') + '">' + esc(t(r.side === 'buy' ? 'Buy' : 'Sell')) + '</span>'; } },
       { k: 'qty', label: t('Shares'), num: true, f: String }, { k: 'px', label: t('Price'), num: true, f: f2 },
-      { k: 'fee', label: t('Fees'), num: true, html: function (r) { return money(r.fee, r.ccy); } },
-      { k: 'pnl', label: t('Realized P&L'), num: true, html: function (r) { return r.pnl === null ? '—' : '<span class="' + (r.pnl >= 0 ? 'up' : 'dn') + '">' + money(r.pnl, r.ccy) + '</span>'; } }
+      { k: 'fee', label: t('Fees'), num: true, html: function (r) { return cash(r.fee, r.ccy); } },
+      { k: 'pnl', label: t('Realized P&L'), num: true, html: function (r) { return r.pnl === null ? '—' : '<span class="' + (r.pnl >= 0 ? 'up' : 'dn') + '">' + cash(r.pnl, r.ccy) + '</span>'; } }
     ], PT.fills, null);
     var any = PT.fills.length || PT.open.length; showList('pt-pos', PT.fills.length); showList('pt-open', PT.open.length); showList('pt-fills', PT.fills.length);
     $('pt-csv').parentNode.classList.toggle('hide', !any); $('pt-empty').classList.toggle('hide', !!any);
