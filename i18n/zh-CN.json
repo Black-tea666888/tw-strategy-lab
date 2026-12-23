@@ -1290,5 +1290,9 @@
 "It made money in {p} of {n} scenarios.":"{n} 种情境里，有 {p} 种赚钱。",
 "A typical result is {m}. In a bad case it is {w} or worse.":"一般情况的报酬是 {m}；运气差的时候是 {w} 或更糟。",
 "Short average (rows) by long average (columns)":"短均线（左边）× 长均线（上面）",
-"Short \\ Long":"短 \\ 长"
+"Short \\ Long":"短 \\ 长",
+"Every trade, month by month":"每笔交易与每月报酬",
+"{n} more takeaways":"再看 {n} 个重点",
+"You can buy up to {s} shares. Have {c} ready.":"最多买 {s} 股，要准备 {c} 元。",
+"You cannot buy any shares under these limits.":"按这个限制，一股都不能买。"
 }
