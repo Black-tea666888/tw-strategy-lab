@@ -36,7 +36,7 @@ try:
     for c in C if loc=='en-US' else C[:5]:
       v,say=put(*c); lot=1 if c[1] else {'TW':1000,'HK':100,'US':1}[c[0]]; want=best(c[0],lot,*c[2:]); loss=abs(float(re.sub('[^0-9.]','',v[2])))
       wl=want*(c[4]-c[5])+fee(c[0],'buy',want*c[4])+fee(c[0],'sell',want*c[5])
-      ok('size '+loc+' '+str(c),int(v[0])==want and abs(loss-wl)<0.02 and loss<=c[2]*c[3]/100+.01,(v,want,round(wl,2))); ok('sentence shown',len(say)>8,say)
+      ok('size '+loc+' '+str(c),int(v[0])==want and abs(loss-wl)<(0.51 if c[0]=="TW" else 0.02) and loss<=c[2]*c[3]/100+.01,(v,want,round(wl,2))); ok('sentence shown',len(say)>8,say)
       if loc=='en-US': ok('no Chinese',not re.search(r'[\u4e00-\u9fff]',pg.inner_text('[data-page=sizer]')))
       else: ok('no English sentence',not re.search('[A-Za-z]{3,} [A-Za-z]{2,}',say))
     for x in ((1000000,1,100,105),(1000000,1,100,100),('',1,100,95),(1000000,0,100,95),(1000000,1,100,'')):

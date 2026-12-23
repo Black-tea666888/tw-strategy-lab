@@ -11,7 +11,7 @@ try:
    pg.evaluate("document.getElementById('nl-guide').closest('details').open=true"); n=pg.locator('#nl-guide button').count(); print(loc,n)
    if n!=11: errs.append('count')
    for i in range(n):
-    q=pg.locator('#nl-guide button').nth(i); t=q.inner_text(); q.click(); pg.wait_for_timeout(500); m=pg.inner_text('#nl-msg'); w='warn' in pg.get_attribute('#nl-msg','class') or 'bad' in pg.get_attribute('#nl-msg','class'); pl=pg.inner_text('#bd-plain'); tr=pg.evaluate("document.querySelectorAll('#bd-trades tbody tr').length")
+    q=pg.locator('#nl-guide button').nth(i); t=q.inner_text(); q.click(); pg.wait_for_timeout(500); m=pg.inner_text('#nl-msg'); w='warn' in pg.get_attribute('#nl-msg','class') or 'bad' in pg.get_attribute('#nl-msg','class'); pl=pg.inner_text('#bd-plain'); pg.evaluate("document.getElementById('bd-deep').open=true"); pg.wait_for_timeout(120); tr=pg.evaluate("document.querySelectorAll('#bd-trades tbody tr').length")
     st=pg.evaluate("['bd-stop','bd-tp','bd-trail','bd-hold'].map(i=>+document.getElementById(i).value).join()"); key=(tr,st,pg.inner_text('#bd-money')[-40:] if 0 else '')
     R.setdefault(i,[]).append((tr,st))
     if w or tr<1: errs.append(t+' '+m); print('BAD',t,m,tr)
