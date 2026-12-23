@@ -5839,6 +5839,16 @@ function blockReturns(rets, size) {
     ['s-strategy', 'p-strategy'].forEach(function (id) { $(id).addEventListener('change', function () { applyMode(id.slice(0, 2), true); route(); }); });
     var liveS = live(renderStrategy), liveP = live(renderPortfolio);
     ['s-a', 's-b', 's-stop', 's-tp', 's-trail', 's-split', 's-comm', 's-tax', 's-slip'].forEach(function (id) { $(id).addEventListener('input', liveS); });
+    // Taiwan ETFs pay 0.1% securities tax on sells, stocks 0.3%. Switch the default when the symbol changes,
+    // but leave any other value the user typed alone. Runs before the page re-renders.
+    ['s', 'o', 'c'].forEach(function (k) {
+      var sel = $(k + '-symbol'), tax = $(k + '-tax'); if (!sel || !tax) return;
+      sel.addEventListener('change', function () {
+        if (tax.value !== '0.3' && tax.value !== '0.1') return;
+        var id = pricesFor(sel.value).id;
+        var m = mktOf(id); tax.value = ((m === 'TW' || m === 'SIM') && /^(SIM)?00\d\d/.test(id)) ? '0.1' : '0.3';
+      });
+    });
     ['s-symbol', 's-costs', 's-log'].forEach(function (id) { $(id).addEventListener('change', function () { zoom.strategy = null; route(); }); });
     ['p-a', 'p-b', 'p-rebal', 'p-max', 'p-weight', 'p-costs', 'p-comm', 'p-tax', 'p-slip'].forEach(function (id) { $(id).addEventListener('input', liveP); if ($(id).type !== 'range') $(id).addEventListener('change', route); });
     uni.forEach(function (u, i) { $('p-sym-' + i).addEventListener('change', function () { zoom.portfolio = null; route(); }); });
