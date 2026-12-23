@@ -38,7 +38,7 @@ try:
   st=json.loads(pg.evaluate("localStorage.getItem('twlab-paper-v2')"))
   ok('paper: %d orders, cash'%n,near(st['cash']['TWD'],cash),round(cash,2)); ok('paper: realised profit',near(sum(f['pnl'] or 0 for f in st['fills']),real),round(real,2))
   ok('paper: cost of holdings',all(near(st['pos'][s]['cost'],pos[s][1]) for s in st['pos']) and set(st['pos'])=={s for s in pos if pos[s][0]})
-  eq=cash+sum(px[s]*pos[s][0] for s in pos); ok('paper: equity card',('%.2f'%eq) in pg.inner_text('#pt-cards').replace(',',''),round(eq,2))
+  eq=cash+sum(px[s]*pos[s][0] for s in pos); ok('paper: equity card',('%d'%round(eq)) in pg.inner_text('#pt-cards').replace(',',''),round(eq,2))
   ok('paper: close button reads 平倉',not st['pos'] or pg.locator('#pt-pos button[data-close]').first.inner_text()=='平倉')
   # refuse what is not affordable or not held
   pg.click('#pt-side button[data-v=buy]'); pg.fill('#pt-qty','99999999'); pg.click('#pt-submit'); pg.click('#pt-ok'); ok('paper: refuses too large an order',near(json.loads(pg.evaluate("localStorage.getItem('twlab-paper-v2')"))['cash']['TWD'],cash) and len(pg.inner_text('#pt-msg'))>2)

@@ -27,7 +27,7 @@ try:
   go(pg,'optimize'); tx=pg.inner_text('#o-money'); v=pg.eval_on_selector_all('#o-grid td.heat','r=>r.map(x=>parseInt(x.innerText))'); ok('map sentence matches the grid',f'{len(v)} 種' in tx and f'{min(v)}% 到 {max(v)}%' in tx,tx)
   ok('map fits the phone',pg.evaluate("(()=>{const e=document.querySelector('#o-grid').parentNode;return e.scrollWidth-e.clientWidth})()")<=1)
   go(pg,'robust'); pg.wait_for_timeout(500); tx=pg.inner_text('#r-money'); pg.locator('.page.on details.deep summary').first.click(); pg.wait_for_timeout(200); v=pg.evaluate("[...document.querySelectorAll('#r-seeds tbody tr')].map(r=>parseFloat(r.cells[1].textContent.replace(/[^0-9.\\-]/g,'')))"); ok('scenario sentence matches the runs',f'有 {sum(x>0 for x in v)} 種賺錢' in tx and len(v)==50,tx)
-  go(pg,'dca'); tx=pg.inner_text('#dca-cards'); ok('no decimals on TWD totals',not re.search(r'\.\d\d TWD',tx) and 'TWD' in tx,tx.replace('\n',' ')[:120])
+  go(pg,'dca'); tx=pg.inner_text('#dca-cards'); ok('no decimals on TWD totals',re.search(r'(?m)^360,000$',tx) and not re.search(r'\d,\d\d\d\.\d\d',tx),tx.replace('\n',' ')[:120])
   for h in ('strategy','portfolio','compare','optimize','robust','dca'):
       go(pg,h); ok(h+' no sideways scroll',pg.evaluate('document.documentElement.scrollWidth')<=390); ok(h+' no internal number in the title','編號' not in pg.inner_text('.page.on h1'))
   de=mk('en-US',viewport={'width':1280,'height':900}); de.goto('http://localhost:8620/#/strategy'); de.wait_for_timeout(1500)
