@@ -1306,5 +1306,10 @@
 "Try another stock":"换一只股票",
 "Drag to turn, tap a point":"左右拖动旋转，点一下看结果",
 "All 400 settings in 3D":"400 种设置的立体地形",
-"A lone sharp peak is usually luck. A wide high plateau is safer.":"孤单的尖峰多半是运气，宽广的高原比较稳。"
+"A lone sharp peak is usually luck. A wide high plateau is safer.":"孤单的尖峰多半是运气，宽广的高原比较稳。",
+"3D":"立体",
+"{u} up, {d} down":"{u} 只上涨，{d} 只下跌",
+"Gains rise above the floor, losses sink below it.":"涨的往上长，跌的往下沉。",
+"Drag to turn, tap a tower":"左右拖动旋转，点一根看是哪一只",
+"Open this stock":"看这只股票"
 }
