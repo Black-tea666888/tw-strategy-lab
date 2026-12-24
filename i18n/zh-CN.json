@@ -1294,5 +1294,17 @@
 "Every trade, month by month":"每笔交易与每月报酬",
 "{n} more takeaways":"再看 {n} 个重点",
 "You can buy up to {s} shares. Have {c} ready.":"最多买 {s} 股，要准备 {c} 元。",
-"You cannot buy any shares under these limits.":"按这个限制，一股都不能买。"
+"You cannot buy any shares under these limits.":"按这个限制，一股都不能买。",
+"Short {a} days, long {b} days":"短 {a} 天、长 {b} 天",
+"Neighbours average {v}":"旁边几组平均 {v}",
+"{sym}: {p} of {n} settings made money.":"{sym}：{n} 种设置里，{p} 种赚钱。",
+"Higher means it made more. Only what rises above the water made money.":"越高赚越多，露出水面才有赚钱。",
+"Highest {v}":"最高 {v}",
+"Short average":"短均线",
+"Long average":"长均线",
+"Open this setting":"打开这组",
+"Try another stock":"换一只股票",
+"Drag to turn, tap a point":"左右拖动旋转，点一下看结果",
+"All 400 settings in 3D":"400 种设置的立体地形",
+"A lone sharp peak is usually luck. A wide high plateau is safer.":"孤单的尖峰多半是运气，宽广的高原比较稳。"
 }
