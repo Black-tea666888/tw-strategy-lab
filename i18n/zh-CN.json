@@ -1301,18 +1301,20 @@
 "Long average":"长均线",
 "Open this setting":"打开这组",
 "Try another stock":"换一只股票",
-"Drag to turn, tap a point":"左右拖动旋转，点一下看结果",
 "All 400 settings in 3D":"400 种设置的立体地形",
 "A lone sharp peak is usually luck. A wide high plateau is safer.":"孤单的尖峰多半是运气，宽广的高原比较稳。",
 "3D":"立体",
 "{u} up, {d} down":"{u} 只上涨，{d} 只下跌",
 "Gains rise above the floor, losses sink below it.":"涨的往上长，跌的往下沉。",
-"Drag to turn, tap a tower":"左右拖动旋转，点一根看是哪一只",
 "Open this stock":"看这只股票",
 "Costs {v}":"成本 {v}",
 "Over the whole test, trading replaced the portfolio about {n} times.":"整段测试期间，投资组合大约换过 {n} 轮。",
 "Trading costs took {v} of the starting money.":"买卖成本共用掉起始资金的 {v}。",
 "Average share invested":"平均投入比例",
 "Equal-weight benchmark (the chosen symbols, daily rebalanced)":"等权基准（所选股票，每日比例调整）",
-"How many times the whole portfolio was replaced during the test. 1× means everything was sold and bought once. Higher means more costs.":"整段测试期间，整个投资组合换过几轮。1× 代表全部卖掉再买进一次。越高，买卖成本越多。"
+"How many times the whole portfolio was replaced during the test. 1× means everything was sold and bought once. Higher means more costs.":"整段测试期间，整个投资组合换过几轮。1× 代表全部卖掉再买进一次。越高，买卖成本越多。",
+"View full screen":"全屏观看",
+"Leave full screen":"退出全屏",
+"Drag to turn, pinch to zoom, tap a point":"拖动旋转，双指缩放，点一下看结果",
+"Drag to turn, pinch to zoom, tap a tower":"拖动旋转，双指缩放，点一根看是哪一只"
 }
