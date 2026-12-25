@@ -36,7 +36,7 @@ try:
       pg.tap('#tab-more'); pg.wait_for_timeout(300); ok('sheet opens %d'%w,pg.is_visible('#msheet')); ok('every tool in sheet',pg.evaluate("[...new Set([...document.querySelectorAll('#msheet a')].map(a=>a.hash))].length")==18)
       pg.tap('#ms-search'); pg.wait_for_timeout(300); ok('search from sheet',pg.is_visible('#cmd-in') and not pg.is_visible('#msheet')); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
       pg.tap('#tab-more'); pg.wait_for_timeout(250); pg.locator('#msheet [data-for=theme-btn]').tap(); pg.wait_for_timeout(300); ok('theme from sheet',pg.evaluate("document.documentElement.dataset.theme")!='dark')
-      if pg.is_visible('#msheet'): pg.tap('#ms-x'); pg.wait_for_timeout(200)
+      pg.wait_for_selector('#msheet',state='hidden',timeout=5000) # it closes by itself after a choice
       pg.tap('#tab-more'); pg.wait_for_timeout(250); pg.locator('#msheet [data-for=mkt]').tap(); pg.wait_for_timeout(300); ok('market hours from sheet',pg.is_visible('#mkt-pop')); pg.keyboard.press('Escape')
       pg.reload(); pg.wait_for_timeout(1200); pg.tap('#tab-more'); pg.wait_for_timeout(250); pg.locator('#msheet a[href="#/dca"]').tap(); pg.wait_for_timeout(400); ok('sheet link',not pg.is_visible('#msheet') and pg.is_visible('.page.on[data-page=dca]'))
     pg.context.close()
