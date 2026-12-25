@@ -13,5 +13,5 @@ $A" && git fetch -q origin main && G rebase -q origin/main && git push -q origin
 cp /tmp/t{6..99}.py /home/claude/qa/suite/ 2>/dev/null; cp /tmp/runall.sh /tmp/monkey.py /tmp/txt.py /home/claude/qa/tools/
 (cd /home/claude/qa && git add -A && G commit -qm "Tests: $1
 
-$A" && git push -q origin qa 2>&1 | grep -v "negoti\|remote")
+$A" && git fetch -q origin qa && { G merge -q -m "Merge test updates" origin/qa || echo "QA MERGE CONFLICT"; } && git push -q origin qa 2>&1 | grep -v "negoti\|remote")
 H=$(git rev-parse --short HEAD); for i in $(seq 1 40); do r=$(gh api "repos/Black-tea666888/tw-strategy-lab/actions/runs?per_page=1" --jq '.workflow_runs[]|.head_sha[0:7]+" "+.status+" "+(.conclusion//"")'); case "$r" in $H*completed*) break;; esac; sleep 5; done; echo "live: $r"

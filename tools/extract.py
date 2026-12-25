@@ -21,7 +21,7 @@ def fn(n):
             d-=1
             if d==0: return h[i:k+1]
         k+=1
-names='smaArr emaArr stdArr rsiArr signals costRates closeTrade runSingle metricsCore metricsOf rebase indSeries condAt bdSignals bdOk bdOpt bdHeld runPortfolio'.split()
+names='smaArr emaArr stdArr rsiArr signals costRates closeTrade runSingle metricsCore metricsOf rebase indSeries condAt bdSignals bdOk isEtf costOf bdOpt bdHeld runPortfolio'.split()
 i=h.index('  // ---------- ONE-SENTENCE STRATEGY'); j=h.index('  function nlAI(')
 ind=re.search(r'var IND = \[.*?\]\];',h,re.S).group(0)
 open('/tmp/eng.js','w').write('var bdCache={},BD_DATA=null,DEFAULT_COST={comm:0.001425,tax:0.003,slip:0.0005};var AI_ENDPOINT=null;\n'+ind+'\n'+'\n'.join(fn(n) for n in names)+'\n'+h[i:j])

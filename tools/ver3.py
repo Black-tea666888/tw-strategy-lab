@@ -21,7 +21,7 @@ def cond(c,d):
     g,l=a>b,a<b;return {'gt':g,'lt':l,'xa':g&np.r_[False,a[:-1]<=b[:-1]],'xb':l&np.r_[False,a[:-1]>=b[:-1]]}[o]
 B,SE=C+SL,C+SL+T;bad=0
 for o in J['out']:
-    S=o['S'];d=json.load(open('data/prices/%s.json'%o['s']));c,op=d['close'],d['open'];N=len(c)
+    S=o['S'];d=json.load(open('data/prices/%s.json'%o['s']));c,op=d['close'],d['open'];N=len(c);SX=C+SL+(.001 if o['s'].startswith('SIM00') else T)
     b=np.all([cond(q,d) for q in S['e']],axis=0);x=np.any([cond(q,d) for q in S['x']],axis=0) if S['x'] else np.zeros(N,bool)
     warm=max([0]+[int(s[1]) for q in S['e']+S['x'] for s in(q['l'],q['r']) if s[0] not in('value','close','streak')])
     # event simulation: decide after each close whether we want to be in tomorrow
@@ -48,7 +48,7 @@ for o in J['out']:
         if w and not inn:
             ei=i+1 if mode else i;ent=op[i+1] if mode else c[i];pk=ent;first=i+1;v*=c[i+1]/ent-B;inn=True
         elif inn and not w:
-            exi=i+1 if mode else i;v*=1+((op[i+1]/c[i]-1) if mode else 0)-SE;lst.append([ei,exi]);inn=False
+            exi=i+1 if mode else i;v*=1+((op[i+1]/c[i]-1) if mode else 0)-SX;lst.append([ei,exi]);inn=False
         elif inn:v*=c[i+1]/c[i]
     if inn:lst.append([ei,N-1])
     ok=abs(v-1-o['total'])<1e-9 and lst==o['list'] and want==o['held'] and want[:-1]==o['h0']
