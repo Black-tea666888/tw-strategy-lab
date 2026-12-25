@@ -1316,5 +1316,8 @@
 "View full screen":"全屏观看",
 "Leave full screen":"退出全屏",
 "Drag to turn, pinch to zoom, tap a point":"拖动旋转，双指缩放，点一下看结果",
-"Drag to turn, pinch to zoom, tap a tower":"拖动旋转，双指缩放，点一根看是哪一只"
+"Drag to turn, pinch to zoom, tap a tower":"拖动旋转，双指缩放，点一根看是哪一只",
+"Slide a finger to read values, pinch to zoom, double-tap to reset.":"滑一下看数字，双指缩放，点两下还原。",
+"Tip: use two fingers to zoom in on any chart.":"小提示：所有走势图都可以用双指放大。",
+"Show all days":"看全部"
 }
