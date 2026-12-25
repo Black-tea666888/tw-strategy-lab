@@ -1393,5 +1393,6 @@
 "Circle any part of a chart, see what happened":"圈起来就知道那段发生什么事",
 "Trade like the real thing":"像真的一样下单",
 "Moving prices, order book, pretend money":"价格会跳动，有五档，用假钱",
-"One sentence, tested in seconds, then let it trade by itself":"一句话就测好，还能放着自动交易"
+"One sentence, tested in seconds, then let it trade by itself":"一句话就测好，还能放着自动交易",
+"Zoom in to see daily candles.":"放大就会变成每日 K 线。"
 }
