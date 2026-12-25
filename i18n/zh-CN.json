@@ -157,7 +157,7 @@
 "Median max drawdown":"最大跌幅中位数",
 "Worst max drawdown":"最差最大跌幅",
 "Distribution of total return":"总收益分布",
-"Each bar counts seeds whose total return falls in that range. Blue bars are positive results.":"每根长条代表有几组情境的总报酬落在这个范围。蓝色是赚钱，红色是赔钱。",
+"Each bar counts seeds whose total return falls in that range. Blue bars are positive results.":"每根长条上的数字是有几组情境落在这个范围。虚线右边赚钱，左边赔钱。",
 "Per-seed results":"各情境结果",
 "Seed":"情境编号",
 "Methods and assumptions":"方法与假设",
@@ -1394,5 +1394,9 @@
 "Trade like the real thing":"像真的一样下单",
 "Moving prices, order book, pretend money":"价格会跳动，有五档，用假钱",
 "One sentence, tested in seconds, then let it trade by itself":"一句话就测好，还能放着自动交易",
-"Zoom in to see daily candles.":"放大就会变成每日 K 线。"
+"Zoom in to see daily candles.":"放大就会变成每日 K 线。",
+"The five checks":"五项检查",
+"Every scenario at once":"所有情境一次看",
+"Scenario {n}: {r} at the end, {d} at its worst drop.":"第 {n} 种情境：最后 {r}，中途最多跌 {d}。",
+"Each thin line is one scenario. The thick line is the middle result, and the shaded band holds eight out of ten. Tap a line to see its result.":"每条细线是一种情境，粗线是中间的结果，色带包含八成的情境。点一条线可以看它的结果。"
 }
