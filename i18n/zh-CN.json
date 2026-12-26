@@ -1409,5 +1409,8 @@
 "Skip to the end":"直接看结果",
 "Final standings after {d} trading days":"{d} 个交易日后的最终名次",
 "Risk and reward":"风险与报酬",
-"Higher up earned more. Further left had smaller drops. Top left is the best place to be.":"越上面赚越多，越左边跌得越少。左上角最理想。"
+"Higher up earned more. Further left had smaller drops. Top left is the best place to be.":"越上面赚越多，越左边跌得越少。左上角最理想。",
+"This rule would now be holding {a} of {n} symbols.":"这条规则现在会持有 {n} 只中的 {a} 只。",
+"Changed at the last close:":"最新收盘有变化：",
+"Nothing changed at the last close.":"最新收盘没有任何变化。"
 }
