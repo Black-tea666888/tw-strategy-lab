@@ -23,7 +23,7 @@ with sync_playwright() as p:
     print('after close pos',pg.locator('#pt-pos tbody tr').first.inner_text(),'| fills',pg.locator('#pt-fills tbody tr').count())
     pg.reload(); pg.wait_for_timeout(1200); print('persist fills',pg.locator('#pt-fills tbody tr').count())
     pg.screenshot(path='/tmp/paper.png')
-    pg.goto(base+'#/signals'); pg.wait_for_timeout(800); print('signals rows',pg.locator('#sg-table tbody tr').count(),pg.inner_text('#sg-cards'))
+    pg.goto(base+'#/signals'); pg.wait_for_timeout(800); print('signals rows',pg.locator('#sg-table tbody tr').count(),pg.inner_text('#sg-say'))
     pg.check('#sg-changed'); pg.wait_for_timeout(200); print('changed rows',pg.locator('#sg-table tbody tr').count())
     pg.screenshot(path='/tmp/signals.png')
     pg.goto(base+'#/sizer'); pg.wait_for_timeout(500); print('sizer',pg.inner_text('#sz-cards'))

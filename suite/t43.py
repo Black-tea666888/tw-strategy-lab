@@ -18,7 +18,7 @@ try:
   pg.reload(); pg.wait_for_timeout(1500); ck('hold kept',pg.input_value('#bd-hold')=='10' and '10 個交易日' in pg.inner_text('#bd-plain'))
   a=go('股價低於季線10%買進，漲10%賣出，跌5%賣出'); print(a[1]); ck('bias','-10' in a[1] and '停利 10%' in a[1] and '停損 5%' in a[1])
   # signals page respects stops: compare with last trade state on every market
-  pg.click('#bd-to-sg'); pg.wait_for_timeout(700); st=pg.evaluate("[...document.querySelectorAll('#sg-table tbody tr')].map(r=>[r.querySelector('b').textContent,r.querySelector('.tag').className.includes('ok')])")
+  pg.click('#bd-to-sg'); pg.wait_for_timeout(700); st=pg.evaluate("[...document.querySelectorAll('#sg-table tbody tr')].map(r=>[r.querySelector('b').textContent,r.querySelector('.tag').classList.contains('hold')])")
   pg.evaluate("location.hash='#/builder'"); pg.wait_for_timeout(400); bad=[]
   for s,on in st:
     pg.evaluate("s=>{const e=document.getElementById('bd-symbol');e.value='real:'+s;e.dispatchEvent(new Event('change'))}",s); pg.wait_for_timeout(60); o='持倉中' in pg.inner_text('#bd-trades')
