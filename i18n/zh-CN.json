@@ -1412,5 +1412,21 @@
 "Higher up earned more. Further left had smaller drops. Top left is the best place to be.":"越上面赚越多，越左边跌得越少。左上角最理想。",
 "This rule would now be holding {a} of {n} symbols.":"这条规则现在会持有 {n} 只中的 {a} 只。",
 "Changed at the last close:":"最新收盘有变化：",
-"Nothing changed at the last close.":"最新收盘没有任何变化。"
+"Nothing changed at the last close.":"最新收盘没有任何变化。",
+"What each month's money is worth now":"每个月投入的钱，现在赚还是赔",
+"No purchases yet. Raise the monthly amount or allow fractional shares.":"还没有买到。请提高每月金额，或允许零碎股。",
+"{d}: paid {c} at {p} a share, now worth {v} ({r}).":"{d}：花 {c}，每股 {p}，现在值 {v}（{r}）。",
+"{g} of {n} purchases are worth more than you paid. Tap a bar to see it.":"{n} 次买进中，有 {g} 次现在是赚的。点一根长条可以看细节。",
+"Every trade":"每笔交易",
+"Month by month":"每月赚赔",
+"Year {n}":"第{n}年",
+"Year total":"整年",
+"{u} months up, {d} months down. Numbers are percent. Tap a month to see it on the chart.":"{u} 个月赚，{d} 个月赔。数字是百分比。点一个月，走势图会标出来。",
+"One month here is 21 trading days.":"这里一个月是 21 个交易日。",
+"{y}, month {m}: strategy {s}, buy & hold {b}.":"{y} 年 {m} 月：策略 {s}，买进持有 {b}。",
+"{y}, month {m} (day {p} to {q}): strategy {s}, buy & hold {b}.":"{y}第 {m} 个月（第 {p} 到 {q} 日）：策略 {s}，买进持有 {b}。",
+"This rule made no trades.":"这条规则没有交易。",
+"Trade {n}: {a} to {b}, held {d} days, {r}.":"第 {n} 笔：{a} 到 {b}，持有 {d} 天，{r}。",
+"Still open at the end.":"到最后还没卖。",
+"{w} of {n} trades made money. Wider bars were held longer. Tap one to see it.":"{n} 笔交易中有 {w} 笔赚钱。越宽代表抱越久。点一根可以看细节。"
 }
