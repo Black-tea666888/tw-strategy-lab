@@ -1398,5 +1398,16 @@
 "The five checks":"五项检查",
 "Every scenario at once":"所有情境一次看",
 "Scenario {n}: {r} at the end, {d} at its worst drop.":"第 {n} 种情境：最后 {r}，中途最多跌 {d}。",
-"Each thin line is one scenario. The thick line is the middle result, and the shaded band holds eight out of ten. Tap a line to see its result.":"每条细线是一种情境，粗线是中间的结果，色带包含八成的情境。点一条线可以看它的结果。"
+"Each thin line is one scenario. The thick line is the middle result, and the shaded band holds eight out of ten. Tap a line to see its result.":"每条细线是一种情境，粗线是中间的结果，色带包含八成的情境。点一条线可以看它的结果。",
+"Where the money was":"资金放在哪里",
+"Where the result came from":"赚赔从哪里来",
+"cash":"现金",
+"Overall":"合计",
+"Each colour is one stock; the empty part is cash. Drawn as one-week averages. Slide across to see one day.":"每种颜色是一只股票，空白是现金，以一周平均画出。滑过去可以看某一天。",
+"Starting with {a}: what each stock added or took away. Tap one to find it in the picture.":"以 {a} 元开始，每只股票帮你赚了或赔了多少。点一只可以在图中找到它。",
+"Play the race":"播放赛跑",
+"Skip to the end":"直接看结果",
+"Final standings after {d} trading days":"{d} 个交易日后的最终名次",
+"Risk and reward":"风险与报酬",
+"Higher up earned more. Further left had smaller drops. Top left is the best place to be.":"越上面赚越多，越左边跌得越少。左上角最理想。"
 }
