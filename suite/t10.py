@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.click('#m-seg button[data-m=WATCH]'); pg.wait_for_timeout(200); print('watch rows',pg.locator('#m-table tbody tr').count())
     pg.click('#m-seg button[data-m=ALL]'); pg.wait_for_timeout(200)
     pg.locator('a.sym').nth(3).click(); pg.wait_for_timeout(700); print('stock',pg.inner_text('#st-title'),pg.inner_text('#st-px'))
-    for r in ['21','690']: pg.click(f'#st-range button[data-r="{r}"]'); pg.wait_for_timeout(200)
+    for r in ['21','749']: pg.click(f'#st-range button[data-r="{r}"]'); pg.wait_for_timeout(200)
     pg.check('#st-bb'); 
     for v in ['macd','vol','rsi']: pg.select_option('#st-lower',v); pg.wait_for_timeout(200)
     print(pg.inner_text('#st-lownote'))

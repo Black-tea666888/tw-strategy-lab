@@ -31,9 +31,9 @@ try:
       if 'olatil' in h and abs(v[0]-vol(P[-253:])*100)>.0051: bad.append((s,h,t,vol(P[-253:])*100,vol(P[-252:])*100))
   ok('market table, %d rows'%got,got==len(S) and not bad,bad[:4])
   for s in ('SIMIDX','SIM2009'):
-    pg.goto('http://localhost:8605/?%s#/stock'%s); pg.wait_for_timeout(1500); P=X[s]['close'][-690:]
+    pg.goto('http://localhost:8605/?%s#/stock'%s); pg.wait_for_timeout(1500); P=X[s]['close'][-750:]
     pg.evaluate("s=>{const e=document.getElementById('st-symbol');e.value=s;e.dispatchEvent(new Event('change'))}",s); pg.locator('#st-range button').last.click(); pg.wait_for_timeout(300); T=pg.inner_text('#st-cards').replace('\n',' ')
-    for w in (max(P),min(P),max(P[-252:]),min(P[-252:])): ok(s+' level %.2f'%w,'%.2f'%w in T)
+    for w in (max(P),min(P),max(P[-253:]),min(P[-253:])): ok(s+' level %.2f'%w,'%.2f'%w in T)
     ok(s+' volatility and drop','%.2f%%'%(vol(P)*100) in T and '%.2f%%'%(mdd(P)*100) in T,(vol(P),mdd(P),T[-250:]))
   # monthly investing
   for s in ('SIM0050','SIM2001'):

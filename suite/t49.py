@@ -36,8 +36,8 @@ try:
       if len(ds)<2: ok('selection',False,t); continue
       s,e=D.index(ds[0]),D.index(ds[1]); cases+=1; tag='%s %s..%s'%(sym,*ds)
       base=C[s-1] if s else C[s]; ret=C[e]/base-1; cards=pg.inner_text('#an-cards').replace('\n',' ')
-      mdd=0;dA=dB=s;up=0;uA=uB=s
-      for i in range(s,e+1):
+      s0=max(0,s-1); mdd=0;dA=dB=s0;up=0;uA=uB=s0  # the first day counts, from the close before it
+      for i in range(s0,e+1):
         for j in range(i,e+1):
           q=C[j]/C[i]-1
           if q<mdd-1e-15: mdd,dA,dB=q,i,j
