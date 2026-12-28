@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.select_option('#ch-size','1M'); pg.click('#ch-start'); pg.wait_for_timeout(500)
     print(pg.inner_text('#ch-day'),'|',pg.inner_text('#ch-date'))
     print(pg.inner_text('#ch-spec'))
-    pg.fill('#ch-qty','6'); pg.click('#ch-buy'); pg.wait_for_timeout(200); print('limit msg',pg.inner_text('#ch-msg'))
+    pg.select_option('#ch-sym','TX'); pg.fill('#ch-qty','6'); pg.click('#ch-buy'); pg.wait_for_timeout(200); print('limit msg',pg.inner_text('#ch-msg'))
     pg.select_option('#ch-sym','TMF'); pg.fill('#ch-qty','2'); pg.click('#ch-buy'); pg.wait_for_timeout(200); print('pos',pg.inner_text('#ch-pos tbody'))
     pg.click('#ch-next5'); pg.wait_for_timeout(300); print('after 5',pg.inner_text('#ch-cards').replace('\n',' | ')[:250]); print('log rows',pg.locator('#ch-log tbody tr').count(),pg.inner_text('#ch-status'))
     pg.select_option('#ch-sym','MTX'); pg.fill('#ch-qty','10'); pg.click('#ch-sell'); pg.wait_for_timeout(200); print('pos2',pg.inner_text('#ch-pos tbody').replace('\n',' '))
