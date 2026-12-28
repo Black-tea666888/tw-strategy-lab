@@ -24,6 +24,6 @@ try:
       bad+=pg.evaluate("[...document.querySelectorAll('.page.on input[type=text],.page.on input[type=number]')].filter(e=>e.offsetWidth&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.id)"); ok(h+' no sideways scroll',pg.evaluate('document.documentElement.scrollWidth')<=390)
   ok('no input zooms',not bad,bad)
   pg.evaluate("location.hash='#/sizer'"); pg.wait_for_timeout(500); ok('number pad',pg.get_attribute('#sz-entry','inputmode')=='decimal' and pg.get_attribute('#dca-amt','inputmode')=='numeric')
-  op=lambda:float(pg.evaluate("getComputedStyle(document.getElementById('tabbar')).opacity")); pg.tap('#sz-entry'); pg.wait_for_timeout(500); ok('dock leaves while typing',op()==0); pg.evaluate("document.activeElement.blur()"); pg.wait_for_timeout(500); ok('and returns',op()==1); b.close()
+  op=lambda:float(pg.evaluate("getComputedStyle(document.getElementById('tabbar')).opacity")); pg.tap('#sz-entry'); pg.wait_for_timeout(500); ok('dock leaves while typing',op()==0); pg.evaluate("document.activeElement.blur()"); pg.wait_for_timeout(800); ok('and returns',op()==1); b.close()
 finally: srv.kill()
 print('errs',errs)

@@ -22,6 +22,7 @@ try:
           g.evaluate("document.querySelectorAll('.page.on details').forEach(d=>d.open=true)"); g.wait_for_timeout(300); out.append(g.inner_text('.page.on'))
           rows=g.evaluate("[...document.querySelectorAll('.page.on table')].map(t=>t.rows.length)"); ok(f'{name} {i} tables filled',all(r>1 for r in rows),rows)
           g.evaluate("document.querySelectorAll('.page.on details').forEach(d=>d.open=innerWidth>980)")
+      if out[0]!=out[1]: import difflib; print([x for x in difflib.unified_diff(out[0].split('\n'),out[1].split('\n'),n=0,lineterm='')][:8])
       ok(f'{name} {i} same after a drag',out[0]==out[1])
    g=A; g.evaluate("location.hash='#/robust'"); g.wait_for_timeout(900); r1=g.inner_text('#r-money'); g.evaluate("location.hash='#/home'"); g.wait_for_timeout(300); g.evaluate("location.hash='#/robust'"); g.wait_for_timeout(300); ok(name+' scenarios kept when coming back',r1 and g.inner_text('#r-money')==r1)
   b.close()
