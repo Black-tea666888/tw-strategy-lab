@@ -1428,5 +1428,12 @@
 "This rule made no trades.":"这条规则没有交易。",
 "Trade {n}: {a} to {b}, held {d} days, {r}.":"第 {n} 笔：{a} 到 {b}，持有 {d} 天，{r}。",
 "Still open at the end.":"到最后还没卖。",
-"{w} of {n} trades made money. Wider bars were held longer. Tap one to see it.":"{n} 笔交易中有 {w} 笔赚钱。越宽代表抱越久。点一根可以看细节。"
+"{w} of {n} trades made money. Wider bars were held longer. Tap one to see it.":"{n} 笔交易中有 {w} 笔赚钱。越宽代表抱越久。点一根可以看细节。",
+"Menu":"菜单",
+"See all the rules":"看全部规则",
+"Make {p} to pass. Lose {m} in total and it is over.":"赚到 {p} 就过关，总共亏到 {m} 就结束。",
+"Tap to change the settings":"点这里可以调整",
+"Tap to hide the settings":"点这里收起设置",
+"Hide settings and see the result":"收起设置，看结果",
+"The menu steps aside while you read. Tap here or scroll up to bring it back.":"往下看时，菜单会先收起来。点这里或往上滑，就会回来。"
 }
