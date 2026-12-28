@@ -634,7 +634,6 @@
 "Session log":"每日纪录",
 "Starting balance":"起始资金",
 "Maximum loss (trailing on end-of-day equity, stops at the starting balance)":"最多可以亏（赚钱时底线会跟着往上，最高到起始资金）",
-"Daily loss limit (positions closed, not a fail)":"一天最多亏（到了会自动平仓，不算失败）",
 "Maximum position":"最多可以持有",
 "{m} mini or {u} micro contracts":"{m} 口小型或 {u} 口微型合约",
 "Consistency":"不能只靠一天",
@@ -1435,5 +1434,11 @@
 "Tap to change the settings":"点这里可以调整",
 "Tap to hide the settings":"点这里收起设置",
 "Hide settings and see the result":"收起设置，看结果",
-"The menu steps aside while you read. Tap here or scroll up to bring it back.":"往下看时，菜单会先收起来。点这里或往上滑，就会回来。"
+"The menu steps aside while you read. Tap here or scroll up to bring it back.":"往下看时，菜单会先收起来。点这里或往上滑，就会回来。",
+"This order: about {a} up or down on a usual day, {b} on the biggest of the last 60 days.":"这笔单：平常一天大约赚或赔 {a}，最近 60 天最大的一天是 {b}。",
+"What you hold now: about {a} on a usual day, {b} on the biggest.":"你现在的持仓：平常一天约 {a}，最大的一天约 {b}。",
+"A day like the biggest one would end the challenge.":"方向做错又遇到那样的一天，挑战就会直接结束。",
+"A day like the biggest one would hit the daily loss limit.":"方向做错又遇到那样的一天，会碰到一天的亏损上限。",
+"Daily loss limit (checked at the close: positions are closed and you go on, unless the maximum loss is reached too)":"一天最多亏（收盘碰到就平仓，总亏损没到上限可以继续）",
+"Net buying (+) or selling (−) during the period, in the units of your file.":"期间内的买超（+）或卖超（−），单位与你的文件相同。"
 }
