@@ -1292,7 +1292,6 @@
 "You cannot buy any shares under these limits.":"按这个限制，一股都不能买。",
 "Short {a} days, long {b} days":"短 {a} 天、长 {b} 天",
 "Neighbours average {v}":"旁边几组平均 {v}",
-"{sym}: {p} of {n} settings made money.":"{sym}：{n} 种设置里，{p} 种赚钱。",
 "Higher means it made more. Only what rises above the water made money.":"越高赚越多，露出水面才有赚钱。",
 "Highest {v}":"最高 {v}",
 "Short average":"短均线",
@@ -1451,5 +1450,13 @@
 "Scenarios better than simply holding":"赢过买了不动的情境",
 "Scenarios with a smaller biggest drop than holding":"跌得比买了不动少的情境",
 "Each thin line is one scenario. The blue line is the middle result of the rule, the grey line the middle result of simply holding. The shaded band holds eight out of ten. Tap a line to see its result.":"每条细线是一种情境。蓝线是规则的中间结果，灰线是买了不动的中间结果，色带包含八成的情境。点一条线可以看它的结果。",
-"In how many scenarios the rule ended with more than buying the same stock once and keeping it. Holding is counted without fees.":"有多少情境里，规则最后的结果比「买一次就放着」更好。放着不动没有计入手续费。"
+"In how many scenarios the rule ended with more than buying the same stock once and keeping it. Holding is counted without fees.":"有多少情境里，规则最后的结果比「买一次就放着」更好。放着不动没有计入手续费。",
+"{p} of {n} settings made money. Return for risk runs from {a} to {b}.":"{n} 种天数组合里，有 {p} 种赚钱，报酬风险比从 {a} 到 {b}。",
+"{b} did better than simply holding ({h}).":"赢过买了不动（{h}）的有 {b} 种。",
+"None did better than simply holding ({h}).":"没有一种赢过买了不动（{h}）。",
+"Changing the days does not help here: over this period, keeping the shares did better.":"换天数帮不上忙：这段期间，买了不动的结果更好。",
+"Outlined cells did better than simply holding.":"有外框的格子赢过买了不动。",
+"simply holding {v}":"买了不动 {v}",
+"Higher means more return for the risk taken.":"越高，代表冒同样的风险换到越多报酬。",
+"{sym}: {p} of {n} settings made money, {b} did better than simply holding.":"{sym}：{n} 种设置里，{p} 种赚钱，{b} 种赢过买了不动。"
 }
