@@ -13,7 +13,7 @@ try:
   pg.tap('#tab-more'); pg.wait_for_timeout(400); sh('sheet',False); pg.keyboard.press('Escape'); print('closed',pg.locator('#msheet.hide').count())
   for h in ['builder','check','markets','paper','dca','learn','stock','analyze','signals','alerts','sizer','challenge','strategy','portfolio','compare','optimize','robust','methods']:
     pg.goto('http://localhost:8691/#/'+h); pg.wait_for_timeout(700)
-    if h=='check': pg.click('#k-run')
+    if h=='check': pg.evaluate("document.getElementById('k-run').click()")
     if h=='builder': pg.fill('#nl-in','RSI 跌破 30 買進，突破 70 賣出，停損 8%'); pg.keyboard.press('Enter'); print(pg.evaluate("document.getElementById('bd-more').open"),pg.inner_text('#bd-plain'))
     pg.wait_for_timeout(1500); print(h,pg.evaluate('document.documentElement.scrollWidth')); sh(h)
   b.close()
