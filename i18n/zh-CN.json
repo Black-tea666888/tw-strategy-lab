@@ -1466,5 +1466,18 @@
 "Outlined cells did better than simply holding.":"有外框的格子赢过买了不动。",
 "simply holding {v}":"买了不动 {v}",
 "Higher means more return for the risk taken.":"越高，代表冒同样的风险换到越多报酬。",
-"{sym}: {p} of {n} settings made money, {b} did better than simply holding.":"{sym}：{n} 种设置里，{p} 种赚钱，{b} 种赢过买了不动。"
+"{sym}: {p} of {n} settings made money, {b} did better than simply holding.":"{sym}：{n} 种设置里，{p} 种赚钱，{b} 种赢过买了不动。",
+"Ask AI":"问 AI",
+"Used to buy":"拿来买股票",
+"Loss at the stop, out of your limit":"碰到止损会亏的，占上限多少",
+"Left after ten stops in a row":"连续止损 10 次后，还剩",
+"Build a rule on the builder page first.":"请先到「建立策略」做一条规则。",
+"Enter a price, or tap the chart, to see how often it would have gone off.":"输入价格，或直接点图，就会看到过去一年会响几次。",
+"Enter a percentage to see how often it would have gone off.":"输入百分比，就会看到过去一年会响几次。",
+"In the past year this would have gone off once, on {d}.":"过去一年会响 1 次，在 {d}。",
+"In the past year this would have gone off {n} times, last on {d}.":"过去一年会响 {n} 次，最近一次是 {d}。",
+"In the past year this would never have gone off.":"过去一年一次都不会响。",
+"The price is already past this level, so the next close will set it off unless it moves back.":"现在的价格已经过了这条线，下一个收盘只要没退回来就会响。",
+"When this alert would have gone off in the past year":"这个提醒过去一年会在什么时候响",
+"e.g. 3":"例如 3"
 }
