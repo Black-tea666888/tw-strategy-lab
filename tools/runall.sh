@@ -1,5 +1,5 @@
 # Runs the suite, four tests at a time (tests that share a port run one after another). Prints ALLDONE fail=0 when everything passed.
-cd /home/claude/tw-strategy-lab; LAST=83
+cd /home/claude/tw-strategy-lab; LAST=84
 export PYTHONPATH=/tmp/pw # returning visitor with open settings; t78 covers the folded state
 sed "s#https://tsl-ai.nick-lixiang.workers.dev/#https://tsl-ai.example.workers.dev/#" index.html > _aitest.html
 python3 - $LAST <<'P'
